@@ -1,0 +1,132 @@
+{
+  "id": "earth-bauhaus",
+  "name": "Earth Bauhaus (Warm Geometric Modernism)",
+  "category": "Modernist / Architecture",
+  "badge": "ELEGANT",
+  "description": "Deep slate navy, terracotta clay, unbleached linen paper, and large organic 5px screenprint dots inspired by the Dessau Bauhaus atelier.",
+  "theme": {
+    "primaryBlue": "#1B2E3D",
+    "accentRed": "#D65330",
+    "pureWhite": "#F7F3EE",
+    "deepBlack": "#11161B"
+  },
+  "visuals": {
+    "halftone": {
+      "enabled": true,
+      "dotSize": 5.0,
+      "angle": 45.0,
+      "contrast": 1.25,
+      "blendIntensity": 0.8,
+      "inkRed": "#D65330",
+      "inkBlue": "#1B2E3D",
+      "paperColor": "#F7F3EE"
+    }
+  },
+  "creator": {
+    "fullName": "ELENA VANCE",
+    "displayName": "elena",
+    "handle": "@elenavance",
+    "secondaryHandle": "@bauhausform",
+    "tagline": "VISUAL IDENTITY & ARCHITECTURE",
+    "subline": "ORGANIC GEOMETRY // 2026",
+    "location": "basel // zurich",
+    "copyrightYear": "2026",
+    "archiveTitle": "BAUHAUS ARCHIVE // 2026"
+  },
+  "intro": {
+    "line1": "salut,",
+    "line2": "im",
+    "names": [
+      "elena",
+      "vance",
+      "@elenavance",
+      "@bauhausform"
+    ],
+    "roles": [
+      "form & matter",
+      "spatial order"
+    ],
+    "questions": [
+      {
+        "q": "atelier?",
+        "a": "basel // zurich"
+      },
+      {
+        "q": "bauhaus?",
+        "a": "essential."
+      },
+      {
+        "q": "from",
+        "a": "what?"
+      }
+    ]
+  },
+  "flankingSequence": [
+    "this",
+    "bauhaus",
+    "designer",
+    "@elenavance",
+    "organic",
+    "elena?"
+  ],
+  "moodboard": {
+    "bannerTitle": "PORTFOLIO",
+    "bannerSubtitle": "matter, proportion & timeless visual hierarchy // 2026",
+    "badgeKanji": "造形美",
+    "badgeSubtitle": "BAUHAUS ARCHIVE // 2026",
+    "graphicCardTitle": "BALANCED FORMS",
+    "graphicCardSubtitle": "DESIGN IS ORDER"
+  },
+  "overprintBeats": [
+    {
+      "sub": "bauhaus geometry // 2026",
+      "word": "elena",
+      "caption": "vol. 2026 · visual architecture // basel"
+    },
+    {
+      "sub": "organic form // 2026",
+      "word": "vance",
+      "caption": "modernist harmony · bauhaus archive"
+    },
+    {
+      "sub": "@elenavance // notes",
+      "word": "order",
+      "caption": "form follows function · chapter 06"
+    },
+    {
+      "sub": "final chapter // approaching climax",
+      "word": "matter",
+      "caption": "bauhaus archive · climax imminent"
+    }
+  ],
+  "finaleWords": [
+    "elena",
+    "vance.",
+    "bauhaus",
+    "@elenavance",
+    "architect",
+    "form",
+    "matter",
+    "elena.",
+    "order",
+    "@bauhausform",
+    "elena",
+    "vance.",
+    "bauhaus",
+    "organic",
+    "order",
+    "elena"
+  ],
+  "outro": {
+    "thanksText": "thanks for ur attention.",
+    "thanksSub": "elena · vance · @elenavance · basel · 2026",
+    "creditsPrefix": "edited by",
+    "creditsSequence": [
+      "Elena",
+      "Vance",
+      "@elenavance",
+      "bauhaus",
+      "Elena"
+    ]
+  }
+}

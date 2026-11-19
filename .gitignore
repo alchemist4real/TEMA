@@ -1,0 +1,32 @@
+# Dependencies & Temporary Environments
+node_modules/
+curated_sources/
+.venv/
+__pycache__/
+*.pyc
+
+# Large Rendered Video Outputs (>100MB, published via GitHub Releases)
+*.mp4
+output_raw*.mp4
+final_*.mp4
+
+# Intermediate Audio & Logs
+temp_*
+*.tmp
+*.log
+
+# Test snapshots
+snapshots/
+snapshots_vertical/
+
+# Operating System & IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.system_generated/
+
+# Explicitly track previews gallery
+!previews/
+!previews/**

@@ -1,0 +1,132 @@
+{
+  "id": "luxury-vogue",
+  "name": "Luxury Vogue (Haute Couture Fashion Editorial)",
+  "category": "Fashion / Luxury",
+  "badge": "EDITORIAL",
+  "description": "Midnight slate, champagne satin gold, alabaster white, fine micro-dot silk screen, and high-fashion serif typography.",
+  "theme": {
+    "primaryBlue": "#0F172A",
+    "accentRed": "#C5A059",
+    "pureWhite": "#FAF8F5",
+    "deepBlack": "#0A0A0C"
+  },
+  "visuals": {
+    "halftone": {
+      "enabled": true,
+      "dotSize": 2.6,
+      "angle": 60.0,
+      "contrast": 1.5,
+      "blendIntensity": 0.78,
+      "inkRed": "#C5A059",
+      "inkBlue": "#0F172A",
+      "paperColor": "#FAF8F5"
+    }
+  },
+  "creator": {
+    "fullName": "VIVIENNE MOREAU",
+    "displayName": "vivienne",
+    "handle": "@viviennemoreau",
+    "secondaryHandle": "@maisonmoreau",
+    "tagline": "FASHION & ART DIRECTION",
+    "subline": "HAUTE ANTHOLOGY // 2026",
+    "location": "paris // milan",
+    "copyrightYear": "2026",
+    "archiveTitle": "MAISON ARCHIVE // 2026"
+  },
+  "intro": {
+    "line1": "bonjour,",
+    "line2": "im",
+    "names": [
+      "vivienne",
+      "moreau",
+      "@viviennemoreau",
+      "@maisonmoreau"
+    ],
+    "roles": [
+      "haute couture",
+      "runway archive"
+    ],
+    "questions": [
+      {
+        "q": "maison?",
+        "a": "paris // milan"
+      },
+      {
+        "q": "couture?",
+        "a": "exquisite."
+      },
+      {
+        "q": "from",
+        "a": "runway?"
+      }
+    ]
+  },
+  "flankingSequence": [
+    "this",
+    "couture",
+    "director",
+    "@viviennemoreau",
+    "atelier",
+    "vivienne?"
+  ],
+  "moodboard": {
+    "bannerTitle": "LOOKBOOK",
+    "bannerSubtitle": "haute couture silhouettes, draping & atelier notes // 2026",
+    "badgeKanji": "美の極致",
+    "badgeSubtitle": "MAISON ARCHIVE // 2026",
+    "graphicCardTitle": "SILHOUETTES",
+    "graphicCardSubtitle": "HAUTE COUTURE 2026"
+  },
+  "overprintBeats": [
+    {
+      "sub": "haute couture anthology // 2026",
+      "word": "vivienne",
+      "caption": "vol. 2026 · fashion direction // paris"
+    },
+    {
+      "sub": "atelier archives // 2026",
+      "word": "moreau",
+      "caption": "silhouette study · luxury editorial"
+    },
+    {
+      "sub": "@viviennemoreau // lookbook",
+      "word": "couture",
+      "caption": "silk & velvet drapery · chapter 06"
+    },
+    {
+      "sub": "final runway // approaching climax",
+      "word": "elegance",
+      "caption": "maison archive · climax imminent"
+    }
+  ],
+  "finaleWords": [
+    "vivienne",
+    "moreau.",
+    "couture",
+    "@viviennemoreau",
+    "director",
+    "atelier",
+    "elegance",
+    "vivienne.",
+    "haute",
+    "@maisonmoreau",
+    "vivienne",
+    "moreau.",
+    "couture",
+    "silhouette",
+    "atelier",
+    "vivienne"
+  ],
+  "outro": {
+    "thanksText": "thanks for ur attention.",
+    "thanksSub": "vivienne · moreau · @viviennemoreau · paris · 2026",
+    "creditsPrefix": "edited by",
+    "creditsSequence": [
+      "Vivienne",
+      "Moreau",
+      "@viviennemoreau",
+      "couture",
+      "Vivienne"
+    ]
+  }
+}

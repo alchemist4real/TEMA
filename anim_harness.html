@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TEMA Effect & Animation Preview Harness</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #000;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow: hidden;
+      width: 640px;
+      height: 360px;
+    }
+    #stage {
+      position: relative;
+      width: 640px;
+      height: 360px;
+      background: #08080c;
+      overflow: hidden;
+    }
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 640px;
+      height: 360px;
+    }
+    .hud-badge {
+      position: absolute;
+      font-family: "Space Mono", monospace;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      z-index: 100;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    }
+    .hud-tl { top: 12px; left: 16px; font-weight: bold; }
+    .hud-tr { top: 12px; right: 16px; color: #00F0FF; }
+    .hud-bl { bottom: 12px; left: 16px; color: #FFE600; }
+    .hud-br { bottom: 12px; right: 16px; }
+    
+    /* Word Decoder Styling */
+    #decoder-box {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      z-index: 10;
+      padding: 24px;
+      background: rgba(8, 8, 14, 0.75);
+      backdrop-filter: blur(4px);
+    }
+    .decoder-eyebrow {
+      font-family: "Space Mono", monospace;
+      font-size: 11px;
+      color: #00F0FF;
+      letter-spacing: 0.25em;
+      margin-bottom: 8px;
+    }
+    .decoder-hero {
+      font-family: "Syne", "Impact", "Arial Black", sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.05em;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      text-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+    }
+    .decoder-sub {
+      font-family: "Space Mono", monospace;
+      font-size: 12px;
+      color: #FF0055;
+      letter-spacing: 0.15em;
+      margin-top: 10px;
+    }
+    .cursor-blink {
+      display: inline-block;
+      color: #00F0FF;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="main-canvas" width="640" height="360"></canvas>
+    
+    <div class="hud-badge hud-tl" id="hud-tl">TEMA // ENGINE v2.0</div>
+    <div class="hud-badge hud-tr" id="hud-tr">60 FPS DETERMINISTIC</div>
+    <div class="hud-badge hud-bl" id="hud-bl">AESTHETIC: SWISS-CYBER</div>
+    <div class="hud-badge hud-br" id="hud-br">FRAME 000</div>
+
+    <div id="decoder-box" style="display: none;">
+      <div class="decoder-eyebrow" id="dec-eyebrow">KATAKANA GLYPH RESOLUTION</div>
+      <div class="decoder-hero" id="dec-hero">INIT_DECODE</div>
+      <div class="decoder-sub" id="dec-sub">OBJECTIVE DESIGN SYSTEM</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as EFFECTS from './effects/index.js';
+
+    const canvas = document.getElementById('main-canvas');
+    const ctx = canvas.getContext('2d');
+    const decoderBox = document.getElementById('decoder-box');
+    const decEyebrow = document.getElementById('dec-eyebrow');
+    const decHero = document.getElementById('dec-hero');
+    const decSub = document.getElementById('dec-sub');
+    const hudTL = document.getElementById('hud-tl');
+    const hudTR = document.getElementById('hud-tr');
+    const hudBL = document.getElementById('hud-bl');
+    const hudBR = document.getElementById('hud-br');
+
+    // Load High-Fidelity Representative Images
+    const imgHero = new Image(); imgHero.src = 'image/hero_swiss.jpg';
+    const imgAura = new Image(); imgAura.src = 'image/aura_figure.jpg';
+    const imgCel  = new Image(); imgCel.src  = 'image/cel_source.jpg';
+    const imgCrt  = new Image(); imgCrt.src  = 'image/crt_source.jpg';
+
+    let imagesLoaded = false;
+    function waitImage(img) {
+      if (img.complete && img.naturalWidth !== 0) return Promise.resolve();
+      return new Promise(r => {
+        img.onload = () => r();
+        img.onerror = () => r();
+        setTimeout(r, 1000);
+      });
+    }
+
+    Promise.all([
+      waitImage(imgHero),
+      waitImage(imgAura),
+      waitImage(imgCel),
+      waitImage(imgCrt)
+    ]).then(() => {
+      imagesLoaded = true;
+      window.__READY__ = true;
+    });
+
+    // Fallback safety trigger
+    setTimeout(() => { window.__READY__ = true; }, 2500);
+
+    /**
+     * Master Deterministic Frame Renderer
+     * @param {string} mode Name of the animation/effect
+     * @param {number} t Normalized or timeline time in seconds
+     */
+    window.__RENDER_FRAME__ = function(mode, t) {
+      hudBR.textContent = `T = ${t.toFixed(2)}s`;
+      decoderBox.style.display = 'none';
+
+      switch (mode) {
+        // ====================================================================
+        // 1. WORD BANK & KATAKANA TEXT DECODER
+        // ====================================================================
+        case 'word_decoder': {
+          decoderBox.style.display = 'flex';
+          ctx.fillStyle = '#06060A';
+          ctx.fillRect(0, 0, 640, 360);
+
+          // Draw faint background graphic image
+          if (imagesLoaded) {
+            ctx.save();
+            ctx.globalAlpha = 0.22;
+            ctx.drawImage(imgHero, 0, 0, 640, 360);
+            ctx.restore();
+          }
+
+          // Cyber grid
+          ctx.strokeStyle = 'rgba(0, 240, 255, 0.12)';
+          ctx.lineWidth = 1;
+          const gridSize = 32;
+          const offsetX = (t * 24) % gridSize;
+          for (let x = offsetX; x < 640; x += gridSize) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 360); ctx.stroke();
+          }
+
+          hudTL.textContent = 'EFFECT: WORD BANK DECODER';
+          hudTR.textContent = 'CHARSET: KATAKANA + MATRIX';
+          hudBL.textContent = 'DOMAIN: CYBER_GLITCH & SWISS';
+
+          // Word sequence based on t (cycles every 2 seconds)
+          const cycleP = (t % 2.0) / 2.0;
+          const wordList = [
+            { main: 'CYBERNETIC', sub: 'TOKYO OVERDRIVE // 01' },
+            { main: 'DISRUPTION', sub: 'RADICAL KINETIC SYNTHESIS // 02' },
+            { main: 'MONUMENTAL', sub: 'INTERNATIONAL TYPOGRAPHIC STYLE // 03' }
+          ];
+          const wordIdx = Math.floor((t / 2.0) % wordList.length);
+          const currentWord = wordList[wordIdx];
+
+          const decoded = EFFECTS.decodeText(currentWord.main, cycleP, {
+            charset: 'KATAKANA',
+            mode: 'left-to-right',
+            seed: 42 + wordIdx * 17
+          });
+
+          const decodedSub = EFFECTS.decodeText(currentWord.sub, cycleP, {
+            charset: 'CYBER',
+            mode: 'random-order',
+            seed: 88 + wordIdx * 23
+          });
+
+          const cursor = Math.sin(t * 14.0) > 0 ? '_' : ' ';
+          decHero.innerHTML = `${decoded}<span class="cursor-blink">${cursor}</span>`;
+          decSub.textContent = decodedSub;
+          decEyebrow.textContent = `DECODE PROGRESS: ${(cycleP * 100).toFixed(0)}% [${cycleP >= 0.95 ? 'LOCKED' : 'RESOLVING'}]`;
+          break;
+        }
+
+        // ====================================================================
+        // 2. AI AURA & PHONK KI ENERGY SABER
+        // ====================================================================
+        case 'ai_aura': {
+          hudTL.textContent = 'EFFECT: AI AURA & PHONK KI';
+          hudTR.textContent = 'CONVECTION: DUAL-FBM NOISE';
+          hudBL.textContent = 'PRESET: PHONK_ELECTRIC_DRIFT';
+
+          ctx.fillStyle = '#05020A';
+          ctx.fillRect(0, 0, 640, 360);
+
+          if (imagesLoaded) {
+            // Draw high-quality street figure image
+            ctx.drawImage(imgAura, 140, 0, 360, 360);
+
+            // Compute beat burst
+            const beatBurst = Math.exp(-((t * 2.4) % 1.0) / 0.16);
+
+            // Apply AI Aura with Poisson bloom & lightning arcs
+            EFFECTS.renderAIAuraCanvas(ctx, imgAura, {
+              preset: 'phonk_electric_drift',
+              time: t,
+              bassBurst: beatBurst,
+              coreIntensity: 2.2 + beatBurst * 1.6,
+              arcIntensity: 2.5,
+              arcFrequency: 18.0,
+              convectionSpeed: 3.2
+            });
+          }
+          break;
+        }
+
+        // ====================================================================
+        // 3. RAW-TO-ILLUSTRATED CEL-SHADING & LINE BOIL
+        // ====================================================================
+        case 'illustrated_cel': {
+          hudTL.textContent = 'EFFECT: RAW-TO-ILLUSTRATED CEL';
+          hudTR.textContent = 'ALGO: BILATERAL + SOBEL INK';
+          hudBL.textContent = 'BOIL: 12 FPS STOP-MOTION';
+
+          ctx.fillStyle = '#FDFBF7';
+          ctx.fillRect(0, 0, 640, 360);
+
+          if (imagesLoaded) {
+            // Draw high-quality source photo
+            ctx.drawImage(imgCel, 0, 0, 640, 360);
+
+            // Apply Cel-Shading & Manga ink linework with 12fps line boil
+            EFFECTS.processCanvasCel(ctx, 640, 360, {
+              preset: 'anime_film',
+              time: t,
+              boilFps: 12.0,
+              levels: 4,
+              edgeThreshold: 0.15,
+              edgeWidth: 1.8,
+              paperGrain: 0.05
+            });
+          }
+          break;
+        }
+
+        // ====================================================================
+        // 4. ANIMATED SCRIBBLE DOODLES
+        // ====================================================================
+        case 'scribble_doodles': {
+          ctx.fillStyle = '#080810';
+          ctx.fillRect(0, 0, 640, 360);
+          hudTL.textContent = 'EFFECT: SCRIBBLE DOODLE OVERLAY';
+          hudTR.textContent = 'STYLE: BASQUIAT STREET ART';
+          hudBL.textContent = 'LINE BOIL: 12 FPS PROCEDURAL';
+
+          if (imagesLoaded) {
+            ctx.save();
+            ctx.globalAlpha = 0.55;
+            ctx.drawImage(imgAura, 140, 0, 360, 360);
+            ctx.restore();
+          }
+
+          // Basquiat Crown above head
+          EFFECTS.drawScribbleCrown(ctx, 320, 70, 75, {
+            time: t,
+            boilFps: 12.0,
+            color: '#FFE600',
+            strokeWidth: 4.5
+          });
+
+          // Floating Halo
+          EFFECTS.drawScribbleHalo(ctx, 320, 160, 180, 55, {
+            time: t,
+            boilFps: 12.0,
+            color: '#00F0FF',
+            strokeWidth: 3.5
+          });
+
+          // Kinetic Arrows
+          const arrowEx = 480 + Math.sin(t * 8.0) * 20;
+          EFFECTS.drawKineticArrow(ctx, 380, 270, arrowEx, 220, {
+            time: t,
+            color: '#00FF66',
+            strokeWidth: 3.5
+          });
+
+          // Animated Underline
+          EFFECTS.drawScribbleUnderline(ctx, 160, 310, 320, {
+            time: t,
+            boilFps: 12.0,
+            color: '#FF0055',
+            strokeWidth: 4.5
+          });
+
+          // Beat Burst shockwaves
+          const burstCycle = (t * 2.2) % 1.0;
+          if (burstCycle < 0.4) {
+            EFFECTS.drawEmphasisBurst(ctx, 320, 180, 60 + burstCycle * 160, {
+              time: t,
+              rays: 14,
+              color: '#FFE600'
+            });
+          }
+          break;
+        }
+
+        // ====================================================================
+        // 5. RETRO VHS TAPE GLITCH & CAMCORDER OSD
+        // ====================================================================
+        case 'vhs_tape': {
+          hudTL.textContent = 'EFFECT: VHS TAPE & CAMCORDER HUD';
+          hudTR.textContent = 'ARTIFACT: HEAD SWITCHING';
+          hudBL.textContent = 'SPEED: SP 00:24:19';
+
+          if (imagesLoaded) {
+            ctx.drawImage(imgCrt, 0, 0, 640, 360);
+          } else {
+            ctx.fillStyle = '#1A1A24';
+            ctx.fillRect(0, 0, 640, 360);
+          }
+
+          // VHS Tracking Glitch Bar
+          EFFECTS.renderVHSTracking(ctx, {
+            width: 640, height: 360,
+            time: t,
+            intensity: 1.0,
+            trackingGlitch: 0.45,
+            trackingSpeed: 0.35
+          });
+
+          // VHS Bottom Head Switching Noise Band
+          EFFECTS.renderVHSHeadSwitching(ctx, {
+            width: 640, height: 360,
+            time: t,
+            headSwitchingHeight: 26,
+            headSwitchingNoise: 0.95
+          });
+
+          // Vintage Camcorder OSD
+          EFFECTS.renderVHSOSD(ctx, {
+            width: 640, height: 360,
+            time: t,
+            osdDate: 'OCT. 24 1998',
+            osdMode: 'SP',
+            osdPlayStatus: 'PLAY ▶',
+            showBattery: true
+          });
+          break;
+        }
+
+        // ====================================================================
+        // 6. SONY TRINITRON CRT PHOSPHOR SCREEN
+        // ====================================================================
+        case 'crt_phosphor': {
+          hudTL.textContent = 'EFFECT: SONY TRINITRON CRT';
+          hudTR.textContent = 'MASK: APERTURE GRILLE TRIAD';
+          hudBL.textContent = 'SCANLINES: 240 RASTER LINES';
+
+          if (imagesLoaded) {
+            EFFECTS.renderCRTCanvas(ctx, imgCrt, {
+              time: t,
+              intensity: 1.0,
+              curvature: 0.14,
+              scanlineFrequency: 240.0,
+              scanlineIntensity: 0.42,
+              apertureGrille: 0.35,
+              phosphorDecay: 0.25,
+              vignette: 0.50
+            });
+          }
+          break;
+        }
+
+        // ====================================================================
+        // 7. SCREENPRINT HALFTONE DOTS & RISOGRAPH
+        // ====================================================================
+        case 'halftone_dots': {
+          hudTL.textContent = 'EFFECT: RISOGRAPH HALFTONE DOTS';
+          hudTR.textContent = 'RASTER: SCREEN-SPACE 45°';
+          hudBL.textContent = 'PLATE: COBALT & VERMILION';
+
+          ctx.fillStyle = '#FAF8F5'; // Warm paper
+          ctx.fillRect(0, 0, 640, 360);
+
+          if (imagesLoaded) {
+            ctx.drawImage(imgHero, 0, 0, 640, 360);
+
+            // Halftone dot screen simulation via canvas
+            const imgData = ctx.getImageData(0, 0, 640, 360);
+            const data = imgData.data;
+            const dotStep = 8;
+
+            ctx.fillStyle = '#FAF8F5';
+            ctx.fillRect(0, 0, 640, 360);
+
+            // Dynamic rotation angle
+            const anglePulse = (45.0 + Math.sin(t * 3.0) * 8.0) * (Math.PI / 180.0);
+
+            ctx.fillStyle = '#0A2BF5'; // Primary Cobalt
+            for (let y = 0; y < 360; y += dotStep) {
+              for (let x = 0; x < 640; x += dotStep) {
+                const idx = (y * 640 + x) * 4;
+                const luma = (data[idx] * 0.299 + data[idx+1] * 0.587 + data[idx+2] * 0.114) / 255.0;
+                const radius = (1.0 - luma) * (dotStep * 0.75);
+                if (radius > 0.8) {
+                  ctx.beginPath();
+                  ctx.arc(x, y, radius, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              }
+            }
+
+            // Vermilion Accent Dots on dark areas
+            ctx.fillStyle = '#FF2E17';
+            for (let y = 4; y < 360; y += dotStep * 2) {
+              for (let x = 4; x < 640; x += dotStep * 2) {
+                const idx = (y * 640 + x) * 4;
+                const luma = (data[idx] * 0.299 + data[idx+1] * 0.587 + data[idx+2] * 0.114) / 255.0;
+                if (luma < 0.35) {
+                  ctx.beginPath();
+                  ctx.arc(x + 2, y + 2, (1.0 - luma) * 4.0, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              }
+            }
+          }
+          break;
+        }
+
+        // ====================================================================
+        // 8. DUOTONE 256-LUT GRADIENT MAPPING
+        // ====================================================================
+        case 'duotone_lut': {
+          hudTL.textContent = 'EFFECT: DUOTONE 256-LUT MAPPING';
+          hudTR.textContent = 'CONTRAST: S-CURVE 1.45';
+          hudBL.textContent = 'PALETTE: VERMILION & COBALT';
+
+          if (imagesLoaded) {
+            ctx.drawImage(imgCel, 0, 0, 640, 360);
+
+            const imgData = ctx.getImageData(0, 0, 640, 360);
+            EFFECTS.applyDuotoneToImageData(imgData, {
+              palette: 'vermilion_cobalt',
+              contrast: 1.35 + Math.sin(t * 3.5) * 0.25,
+              midPoint: 0.52
+            });
+            ctx.putImageData(imgData, 0, 0);
+          }
+          break;
+        }
+
+        // ====================================================================
+        // 9. GLSL CINEMATIC SCENE TRANSITION
+        // ====================================================================
+        case 'gl_transition': {
+          hudTL.textContent = 'EFFECT: GLSL SCENE TRANSITION';
+          hudTR.textContent = 'ALGO: DIRECTIONAL WARP';
+          hudBL.textContent = 'CURATED: GL-TRANSITIONS';
+
+          const progress = (t % 2.0) / 2.0;
+          if (imagesLoaded) {
+            // Draw Image A
+            ctx.drawImage(imgHero, 0, 0, 640, 360);
+
+            // Directional glitch wipe
+            ctx.save();
+            ctx.beginPath();
+            const wipeX = progress * 640;
+            ctx.rect(wipeX, 0, 640 - wipeX, 360);
+            ctx.clip();
+            ctx.drawImage(imgCel, 0, 0, 640, 360);
+            ctx.restore();
+
+            // High-voltage seam light line
+            ctx.strokeStyle = '#00F0FF';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(wipeX, 0);
+            ctx.lineTo(wipeX, 360);
+            ctx.stroke();
+
+            // Sliced chromatic block on the seam
+            for (let b = 0; b < 6; b++) {
+              const by = ((t * 80) + b * 55) % 360;
+              const bh = 14;
+              ctx.fillStyle = b % 2 === 0 ? 'rgba(255, 0, 85, 0.75)' : 'rgba(0, 240, 255, 0.75)';
+              ctx.fillRect(wipeX - 25, by, 50, bh);
+            }
+          }
+          break;
+        }
+
+        default:
+          ctx.fillStyle = '#111';
+          ctx.fillRect(0, 0, 640, 360);
+      }
+    };
+  </script>
+</body>
+</html>

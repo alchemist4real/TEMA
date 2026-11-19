@@ -1,0 +1,132 @@
+{
+  "id": "monochrome-tokyo",
+  "name": "Monochrome Tokyo (Minimal Japanese Noir)",
+  "category": "Minimalist / Noir",
+  "badge": "POPULAR",
+  "description": "High-contrast graphite black & crisp paper white with stark crimson accents, tight 90-degree halftone screen, and brutalist Japanese typography.",
+  "theme": {
+    "primaryBlue": "#151515",
+    "accentRed": "#E6002B",
+    "pureWhite": "#FFFFFF",
+    "deepBlack": "#050505"
+  },
+  "visuals": {
+    "halftone": {
+      "enabled": true,
+      "dotSize": 4.2,
+      "angle": 90.0,
+      "contrast": 1.6,
+      "blendIntensity": 0.95,
+      "inkRed": "#E6002B",
+      "inkBlue": "#151515",
+      "paperColor": "#F5F5F5"
+    }
+  },
+  "creator": {
+    "fullName": "KENZO SATO",
+    "displayName": "kenzo",
+    "handle": "@kenzosato",
+    "secondaryHandle": "@tokyonoise",
+    "tagline": "SPATIAL & VISUAL DESIGN",
+    "subline": "MONOCHROME CHRONICLES // 2026",
+    "location": "tokyo // shibuya",
+    "copyrightYear": "2026",
+    "archiveTitle": "TOKYO ARCHIVE // 2026"
+  },
+  "intro": {
+    "line1": "hello,",
+    "line2": "im",
+    "names": [
+      "kenzo",
+      "sato",
+      "@kenzosato",
+      "@tokyonoise"
+    ],
+    "roles": [
+      "spatial design",
+      "monochrome noir"
+    ],
+    "questions": [
+      {
+        "q": "location?",
+        "a": "shibuya // tokyo"
+      },
+      {
+        "q": "architect?",
+        "a": "strictly."
+      },
+      {
+        "q": "from",
+        "a": "what?"
+      }
+    ]
+  },
+  "flankingSequence": [
+    "this",
+    "spatial",
+    "architect",
+    "@kenzosato",
+    "minimal",
+    "kenzo?"
+  ],
+  "moodboard": {
+    "bannerTitle": "ARCHIVE",
+    "bannerSubtitle": "minimalist spatial studies & brutalist forms // tokyo 2026",
+    "badgeKanji": "静寂の夜",
+    "badgeSubtitle": "TOKYO ARCHIVE // 2026",
+    "graphicCardTitle": "PURE SILENCE",
+    "graphicCardSubtitle": "FORM FOLLOWS LIGHT"
+  },
+  "overprintBeats": [
+    {
+      "sub": "tokyo noir // 2026",
+      "word": "kenzo",
+      "caption": "vol. 2026 · spatial architecture // tokyo"
+    },
+    {
+      "sub": "spatial design // 2026",
+      "word": "sato",
+      "caption": "brutalist geometry · minimal archive"
+    },
+    {
+      "sub": "@kenzosato // notes",
+      "word": "silence",
+      "caption": "monochrome architecture · chapter 06"
+    },
+    {
+      "sub": "final chapter // approaching climax",
+      "word": "light",
+      "caption": "tokyo archive · climax imminent"
+    }
+  ],
+  "finaleWords": [
+    "kenzo",
+    "sato.",
+    "spatial",
+    "@kenzosato",
+    "architect",
+    "minimal",
+    "light",
+    "kenzo.",
+    "vision",
+    "@tokyonoise",
+    "kenzo",
+    "sato.",
+    "spatial",
+    "brutalist",
+    "minimal",
+    "light"
+  ],
+  "outro": {
+    "thanksText": "thanks for ur attention.",
+    "thanksSub": "kenzo · sato · @kenzosato · tokyo · 2026",
+    "creditsPrefix": "edited by",
+    "creditsSequence": [
+      "Kenzo",
+      "Sato",
+      "@kenzosato",
+      "spatial",
+      "Kenzo"
+    ]
+  }
+}

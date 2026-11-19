@@ -1,0 +1,134 @@
+{
+  "id": "vertical-reels-hype",
+  "name": "Vertical Reels Hype (Mobile-First 9:16 Kinetic Shorts)",
+  "category": "Mobile / Vertical Reels",
+  "badge": "VIRAL HYPE",
+  "description": "Mobile-first 9:16 vertical shorts template with punchy acid lime (#CCFF00), electric blue (#0044FF), and pitch black (#000000) built for ultra-high retention kinetic hooks.",
+  "theme": {
+    "primaryBlue": "#0044FF",
+    "accentRed": "#CCFF00",
+    "pureWhite": "#FFFFFF",
+    "deepBlack": "#000000"
+  },
+  "visuals": {
+    "halftone": {
+      "enabled": true,
+      "dotSize": 3.4,
+      "angle": 30.0,
+      "contrast": 1.65,
+      "blendIntensity": 0.95,
+      "inkRed": "#CCFF00",
+      "inkBlue": "#0044FF",
+      "paperColor": "#000000",
+      "chromaticAberration": 0.006,
+      "filmGrain": 0.05
+    }
+  },
+  "creator": {
+    "fullName": "KAI STEALTH",
+    "displayName": "kai",
+    "handle": "@kaistealth",
+    "secondaryHandle": "@hypevertical",
+    "tagline": "SHORT-FORM ALGORITHM & VIRAL MOTION",
+    "subline": "VERTICAL REELS LAB // 2026",
+    "location": "tokyo // la",
+    "copyrightYear": "2026",
+    "archiveTitle": "VERTICAL HYPE ARCHIVE // 2026"
+  },
+  "intro": {
+    "line1": "watch,",
+    "line2": "this",
+    "names": [
+      "kai",
+      "stealth",
+      "@kaistealth",
+      "@hypevertical"
+    ],
+    "roles": [
+      "viral director",
+      "vertical motion"
+    ],
+    "questions": [
+      {
+        "q": "ratio?",
+        "a": "9:16 mobile"
+      },
+      {
+        "q": "hook?",
+        "a": "instant drop."
+      },
+      {
+        "q": "from",
+        "a": "feed?"
+      }
+    ]
+  },
+  "flankingSequence": [
+    "viral",
+    "hook",
+    "reels",
+    "@kaistealth",
+    "retention",
+    "kai?"
+  ],
+  "moodboard": {
+    "bannerTitle": "VERTICAL LAB",
+    "bannerSubtitle": "hyper-kinetic hooks, acid lime strobe & high-retention pacing // 2026",
+    "badgeKanji": "垂直衝撃",
+    "badgeSubtitle": "VERTICAL HYPE // 2026",
+    "graphicCardTitle": "STOP SCROLL",
+    "graphicCardSubtitle": "RETENTION 100% // 9:16"
+  },
+  "overprintBeats": [
+    {
+      "sub": "vertical reels lab // 2026",
+      "word": "kai",
+      "caption": "vol. 2026 · algorithm velocity // tokyo"
+    },
+    {
+      "sub": "high retention kinetic // 2026",
+      "word": "stealth",
+      "caption": "acid lime & electric blue · shorts archive"
+    },
+    {
+      "sub": "@kaistealth // viral hook",
+      "word": "impact",
+      "caption": "kinetic slam dynamics · chapter 06"
+    },
+    {
+      "sub": "loop climax // endless playback",
+      "word": "hype",
+      "caption": "vertical archive · climax imminent"
+    }
+  ],
+  "finaleWords": [
+    "kai",
+    "stealth.",
+    "hype",
+    "@kaistealth",
+    "viral",
+    "retention",
+    "kinetic",
+    "kai.",
+    "acid",
+    "@hypevertical",
+    "kai",
+    "stealth.",
+    "vertical",
+    "shorts",
+    "impact",
+    "kai"
+  ],
+  "outro": {
+    "thanksText": "save & share for more.",
+    "thanksSub": "kai · stealth · @kaistealth · vertical hype · 2026",
+    "creditsPrefix": "created by",
+    "creditsSequence": [
+      "Kai",
+      "Stealth",
+      "@kaistealth",
+      "vertical hype",
+      "Kai"
+    ]
+  }
+}

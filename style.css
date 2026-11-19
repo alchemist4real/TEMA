@@ -1,0 +1,1723 @@
+/* ========================================================
+   MICHELANGELUS FONT & COLOR PALETTE
+   ======================================================== */
+@font-face {
+  font-family: 'Michelangelus';
+  src: url('./assets/fonts/Michelangelus-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Michelangelus';
+  src: url('./assets/fonts/Michelangelus-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Michelangelus';
+  src: url('./assets/fonts/Michelangelus-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Michelangelus';
+  src: url('./assets/fonts/Michelangelus-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+:root {
+  --blue: #0A2BF5;
+  --red: #FF2E17;
+  --white: #FFFFFF;
+  --font-main: 'Michelangelus', serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--blue);
+  font-family: var(--font-main);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ========================================================
+   STAGE MODES (16:9 Landscape 1920x1080 vs 9:16 Vertical 1080x1920)
+   ======================================================== */
+#stage {
+  position: relative;
+  background-color: var(--white);
+  transform-origin: center center;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+#stage,
+#stage.aspect-16-9 {
+  width: 1920px;
+  height: 1080px;
+}
+
+#stage.aspect-9-16 {
+  width: 1080px;
+  height: 1920px;
+}
+
+.scene-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========================================================
+   EDITORIAL TYPOGRAPHY CORNER BADGES (POSTER AESTHETIC)
+   ======================================================== */
+.editorial-tag {
+  position: absolute;
+  font-family: 'Michelangelus', serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--blue);
+  text-transform: uppercase;
+  z-index: 5;
+  user-select: none;
+}
+.tag-tl { top: 46px; left: 60px; }
+.tag-tr { top: 46px; right: 60px; text-align: right; }
+.tag-bl { bottom: 46px; left: 60px; }
+.tag-br { bottom: 46px; right: 60px; text-align: right; }
+
+/* ========================================================
+   EDITORIAL BLOCKS (PAS CENTER & BALANCED SYMMETRY)
+   ======================================================== */
+.editorial-block {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* TULISAN BEDA WARNA: HARUS 100% DEAD CENTER (VERTICAL & HORIZONTAL) */
+.editorial-hero {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--red);
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1;
+  z-index: 20;
+}
+
+.b1-hero {
+  font-size: 165px;
+  letter-spacing: -1px;
+}
+
+.b2-hero {
+  font-size: 200px;
+  letter-spacing: -2px;
+}
+
+.b3-hero {
+  font-size: 220px;
+  letter-spacing: -2px;
+}
+
+.s2-hero {
+  font-size: 220px;
+  letter-spacing: -2px;
+}
+
+/* TULISAN PENDUKUNG (LEBIH KECIL & EDITORIAL SYMMETRY) */
+.editorial-subline {
+  position: absolute;
+  font-family: var(--font-main);
+  font-weight: 400;
+  color: var(--blue);
+  font-size: 56px;
+  line-height: 1;
+  white-space: nowrap;
+  z-index: 15;
+}
+
+/* Block 1: "hello," di kiri atas, "im" di kanan atas (Symmetrical Top Framing) */
+.b1-sub-left {
+  left: 380px;
+  top: 400px;
+  transform: translateY(-50%);
+  letter-spacing: 2px;
+}
+.b1-sub-right {
+  right: 380px;
+  top: 400px;
+  transform: translateY(-50%);
+  letter-spacing: 2px;
+}
+
+/* Block 2: "and im" Eyebrow tepat di tengah atas kata hero */
+.b2-eyebrow {
+  left: 50%;
+  top: 380px;
+  transform: translate(-50%, -50%);
+  letter-spacing: 8px;
+  font-size: 56px;
+}
+
+/* Block 3: "retired" (kiri atas) & "from" (kanan bawah) diagonal framing */
+.b3-diag-top {
+  left: 340px;
+  top: 410px;
+  transform: translateY(-50%);
+  letter-spacing: 2px;
+}
+.b3-diag-bottom {
+  right: 340px;
+  top: 670px;
+  transform: translateY(-50%);
+  letter-spacing: 2px;
+}
+
+/* Scene 2 Part A: "is" Eyebrow tepat di tengah atas "this" */
+.s2-eyebrow {
+  left: 50%;
+  top: 380px;
+  transform: translate(-50%, -50%);
+  letter-spacing: 8px;
+  font-size: 56px;
+}
+
+/* Kursor Ketik */
+.cursor {
+  display: inline-block;
+  color: var(--red);
+  font-weight: 400;
+  margin-left: 8px;
+  font-style: normal;
+  font-size: 72px;
+  line-height: 0.9;
+  vertical-align: baseline;
+}
+.editorial-hero .cursor {
+  font-size: 130px;
+}
+
+/* ========================================================
+   KINETIC RAKSASA "WHAT?" & "THIS" (3-COLOR PALETTE)
+   ======================================================== */
+.kinetic-box {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.kinetic-box span {
+  font-family: var(--font-main);
+  font-size: 340px;
+  line-height: 0.85;
+  text-align: center;
+  user-select: none;
+  display: inline-block;
+  transform-origin: center center;
+}
+
+/* ========================================================
+   SCENE 2: TRUE OPTICAL CAMERA RIG (ZOOM KE TITIK 'i')
+   ======================================================== */
+#scene2-camera-rig {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 40;
+  /* Titik transform-origin tepat di pusat titik 'i' asli dalam teks 'this' (1049.5px, 423.5px) */
+  transform-origin: 1049.5px 423.5px;
+  will-change: transform;
+}
+
+#scene2-word-this {
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 420px;
+  line-height: 1;
+  color: var(--red);
+  letter-spacing: -2px;
+  user-select: none;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* RAZOR SHARP 1080P VECTOR CIRCLE FOR DOT OF 'i' */
+#scene2-hd-circle {
+  position: absolute;
+  width: 786px;
+  height: 786px;
+  border-radius: 50%;
+  background-color: var(--red);
+  left: 960px;
+  top: 540px;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 45;
+}
+
+/* Early Globe Beat Background (16.30s - 22.00s) */
+#globe-bg-beat {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 40;
+  overflow: hidden;
+  background: var(--white);
+}
+
+#globe-bg-beat-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(125%) brightness(0.95);
+  transform: scale(1.05);
+}
+
+#globe-bg-beat-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.45) 65%, rgba(255, 255, 255, 0.85) 100%);
+}
+
+/* ========================================================
+   SCENE 2 PART E: 3D PHOTO GLOBE (30 IMAGES ROTATING SPHERE)
+   ======================================================== */
+#globe-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 50;
+}
+
+#globe-floor-shadow {
+  position: absolute;
+  left: 50%;
+  top: 935px;
+  transform: translateX(-50%);
+  width: 620px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(10, 43, 245, 0.22) 0%, rgba(0,0,0,0.10) 45%, transparent 75%);
+  filter: blur(10px);
+  opacity: 0;
+  z-index: 45;
+}
+
+#globe-canvas {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  display: block;
+}
+
+/* ========================================================
+   SCENE 3: TYPING "is [GLOBE] this -> CREATIVE -> STUDIO..."
+   ======================================================== */
+#scene-3 {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.s3-flank {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.s3-left {
+  left: 70px;
+  right: auto;
+  justify-content: flex-start;
+  font-size: 72px;
+  color: var(--blue);
+  letter-spacing: 1px;
+}
+
+.s3-right {
+  right: 70px;
+  left: auto;
+  justify-content: flex-end;
+  font-size: 72px;
+  color: var(--red);
+  letter-spacing: 0px;
+}
+
+.s3-cursor {
+  color: var(--red);
+  font-size: 64px;
+  font-weight: 400;
+  font-style: normal;
+  margin-left: 6px;
+  line-height: 0.9;
+}
+
+/* ========================================================
+   FLOATING PREVIEW SCRUBBER UI
+   ======================================================== */
+#timeline-controls {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid var(--blue);
+  padding: 16px 28px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 1120px;
+  max-width: 95vw;
+  z-index: 9999;
+  box-shadow: 0 16px 45px rgba(10, 43, 245, 0.15), 0 4px 12px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-main), sans-serif;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+#btn-play {
+  padding: 10px 24px;
+  border-radius: 8px;
+  background: var(--red);
+  border: none;
+  color: #FFFFFF;
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+#btn-play:hover {
+  transform: scale(1.04);
+  background: #e0230e;
+}
+
+#time-slider {
+  flex: 1;
+  cursor: pointer;
+  accent-color: var(--red);
+  height: 6px;
+}
+
+#time-display {
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--blue);
+  min-width: 145px;
+}
+
+.scene-nav-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.scene-jump-btn {
+  background: #FFFFFF;
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.scene-jump-btn:hover {
+  background: var(--blue);
+  color: #FFFFFF;
+}
+
+.timeline-info {
+  font-size: 12px;
+  color: #64748b;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ========================================================
+   SCENE 3C: 3D CAROUSEL RING CORNER UI
+   ======================================================== */
+#s3-carousel-ui {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 100;
+}
+
+.s3-corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Pojok Kiri Atas & Kanan Atas: Photo Displays */
+.s3-corner-top {
+  top: 50px;
+}
+.s3-corner-left {
+  left: 65px;
+}
+.s3-corner-right {
+  right: 65px;
+  align-items: flex-end;
+}
+
+.corner-photo-frame {
+  width: 330px;
+  height: 225px;
+  background: #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+.corner-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.corner-caption {
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: var(--blue);
+  margin-top: 10px;
+}
+
+/* Pojok Kiri Bawah & Kanan Bawah: Rapid Keyword Displays */
+.s3-corner-bottom {
+  bottom: 50px;
+}
+.s3-corner-left {
+  left: 70px;
+}
+.s3-corner-right {
+  right: 70px;
+  align-items: flex-end;
+}
+
+.corner-keyword {
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.0;
+  letter-spacing: -0.5px;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+/* Mode Render */
+body.render-mode {
+  background: #000;
+}
+body.render-mode #stage {
+  box-shadow: none;
+}
+body.render-mode #timeline-controls {
+  display: none !important;
+}
+
+/* ========================================================
+   GENERIC SCENE OVERLAY
+   ======================================================== */
+.scene-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  opacity: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 100;
+}
+
+/* ========================================================
+   SCENE 4: JAPANESE GRAPHIC COLLAGE MOODBOARD (Image 5 Inspo)
+   ======================================================== */
+#scene-moodboard {
+  background: var(--white);
+  z-index: 110;
+}
+
+.moodboard-grid-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(10, 43, 245, 0.05) 1px, transparent 1px),
+    linear-gradient(to right, rgba(10, 43, 245, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 43, 245, 0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+}
+
+/* Top Left Banner & Pill Container (Image 5 style) */
+#mb-header-container {
+  position: absolute;
+  top: 45px;
+  left: 65px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 30;
+}
+
+.mb-banner-box {
+  background-color: var(--blue);
+  padding: 10px 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  width: fit-content;
+  box-shadow: 0 15px 35px rgba(10, 43, 245, 0.25);
+}
+
+.mb-banner-text {
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 92px;
+  line-height: 0.95;
+  color: var(--white);
+  letter-spacing: -1px;
+}
+
+.mb-pill-sub {
+  background-color: var(--blue);
+  color: var(--white);
+  border-radius: 999px;
+  padding: 8px 28px;
+  font-family: var(--font-main);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  width: fit-content;
+  box-shadow: 0 10px 25px rgba(10, 43, 245, 0.20);
+}
+
+/* Center Japanese Badge: 嵐の海 / CREATIVE ARCHIVE */
+#mb-center-badge {
+  position: absolute;
+  top: 410px;
+  left: 420px;
+  background-color: var(--blue);
+  border-radius: 20px;
+  padding: 18px 36px;
+  z-index: 28;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(10, 43, 245, 0.30);
+}
+
+.mb-jp-text {
+  font-family: var(--font-main);
+  font-size: 58px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+}
+
+.mb-jp-sub {
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 2.5px;
+  margin-top: 6px;
+}
+
+/* Bottom Left Graphic Card: SOMETHING SPECIAL IS GOING ON */
+#mb-graphic-card {
+  position: absolute;
+  bottom: 45px;
+  left: 65px;
+  width: 320px;
+  height: 380px;
+  background-color: var(--blue);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 26;
+  box-shadow: 0 20px 50px rgba(10, 43, 245, 0.25);
+}
+
+.mb-graphic-title {
+  font-family: var(--font-main);
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 0.95;
+}
+
+.mb-graphic-sub {
+  font-family: var(--font-main);
+  font-size: 24px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--white);
+  opacity: 0.9;
+}
+
+.mb-graphic-fish {
+  font-size: 28px;
+  color: var(--white);
+  text-align: right;
+  opacity: 0.9;
+}
+
+/* Bottom Palette Swatches: Strict 3-Color Hierarchy */
+#mb-palette-swatches {
+  position: absolute;
+  bottom: 45px;
+  left: 415px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 250px;
+  z-index: 26;
+}
+
+.mb-swatch {
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 14px;
+  font-family: var(--font-main);
+  font-size: 15px;
+  font-weight: 700;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.swatch-red {
+  background-color: var(--red);
+  color: var(--white);
+}
+
+.swatch-blue {
+  background-color: var(--blue);
+  color: var(--white);
+}
+
+.swatch-white {
+  background-color: var(--white);
+  color: var(--blue);
+}
+
+.swatch-dark {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+/* Floating Glass Bubble Lenses (Image 5 style) */
+.mb-bubble-lens {
+  position: absolute;
+  border-radius: 50%;
+  border: 3.5px solid rgba(255, 255, 255, 0.90);
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.45) 0%, rgba(10, 43, 245, 0.15) 60%, rgba(10, 43, 245, 0.35) 100%);
+  box-shadow: 0 12px 35px rgba(10, 43, 245, 0.30), inset 0 0 25px rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(5px);
+  z-index: 25;
+  pointer-events: none;
+}
+.b-lens-1 { top: 510px; left: 340px; width: 130px; height: 130px; }
+.b-lens-2 { top: 575px; left: 455px; width: 95px; height: 95px; }
+.b-lens-3 { top: 645px; left: 365px; width: 85px; height: 85px; }
+
+/* Floating Organic Moodboard Photo Cards */
+#mb-scattered-cards {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.mb-scatter-item {
+  position: absolute;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.05);
+  background: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  will-change: transform, opacity;
+}
+.mb-scatter-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mb-scatter-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px 14px;
+  background: linear-gradient(to top, rgba(10, 43, 245, 0.85), transparent);
+  color: var(--white);
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  text-transform: lowercase;
+}
+
+/* ========================================================
+   SCENE 5: PINTEREST MASONRY BOARD (Image 2 Inspo)
+   ======================================================== */
+#scene-pinterest {
+  background: #FFFFFF;
+  z-index: 120;
+}
+
+.pinterest-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 70px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #ECECEC;
+  z-index: 30;
+  backdrop-filter: blur(14px);
+}
+
+.pt-brand {
+  font-family: 'Michelangelus', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: #111111;
+  letter-spacing: 1px;
+}
+
+.pt-search-pill {
+  width: 720px;
+  height: 48px;
+  background: #F0F0F0;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  font-family: 'Michelangelus', sans-serif;
+  font-size: 16px;
+  color: #717171;
+  letter-spacing: 0.5px;
+}
+
+.pt-pill-btn {
+  background: #E60023;
+  color: #FFFFFF;
+  font-family: 'Michelangelus', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 12px 30px;
+  border-radius: 24px;
+  box-shadow: 0 6px 18px rgba(230, 0, 35, 0.3);
+}
+
+.pinterest-masonry-viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+
+.pinterest-columns {
+  display: flex;
+  gap: 20px;
+  width: 1840px;
+  margin: 0 auto;
+  padding-top: 40px;
+  padding-bottom: 80px;
+  will-change: transform;
+}
+
+.pt-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.pt-card {
+  background: #FFFFFF;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  position: relative;
+}
+
+.pt-card-media {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+}
+.pt-card-media img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.pt-time-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-family: sans-serif;
+}
+
+.pt-save-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #E60023;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-family: 'Michelangelus', sans-serif;
+  box-shadow: 0 4px 12px rgba(230, 0, 35, 0.35);
+}
+
+.pt-card-body {
+  padding: 14px 8px 18px;
+}
+.pt-card-title {
+  font-family: 'Michelangelus', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: #111111;
+  line-height: 1.3;
+  margin-bottom: 5px;
+}
+.pt-card-author {
+  font-family: 'Michelangelus', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: #767676;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pinterest-vignette-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0) 25%, rgba(12, 5, 23, 0.92) 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* ========================================================
+   SCENE 6: VIRGIL ABLOH GLITCH BACKGROUND + OVERPRINT TEXT
+   ======================================================== */
+#scene-overprint {
+  z-index: 150;
+  background: var(--white);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#op-bg-photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(150%) brightness(120%);
+  opacity: 0.85;
+  z-index: 151;
+  mix-blend-mode: multiply;
+}
+
+#overprint-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  display: block;
+  z-index: 152;
+}
+
+#overprint-hero-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 160;
+  width: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.op-sub-title {
+  font-family: var(--font-main);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--white);
+  text-transform: lowercase;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.op-word-wrap {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0) 75%);
+  padding: 10px 40px;
+}
+
+/* Authentic Serigraph / Risograph Overprint Plates (Image 1) */
+.op-plate {
+  font-family: var(--font-main);
+  line-height: 0.95;
+  user-select: none;
+  mix-blend-mode: multiply;
+  text-transform: lowercase;
+}
+
+.op-plate-red {
+  position: relative;
+  font-size: 172px;
+  font-weight: 700;
+  color: var(--red);
+  transform: translate(14px, 4px);
+}
+
+.op-plate-blue {
+  position: absolute;
+  top: 10px;
+  left: 40px;
+  width: calc(100% - 80px);
+  font-size: 54px;
+  font-weight: 700;
+  color: var(--blue);
+  transform: translate(-14px, -4px);
+}
+
+.op-caption {
+  font-family: var(--font-main);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--white);
+  text-transform: lowercase;
+  margin-top: 14px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+/* ========================================================
+   SCENE 7: GIANT KINETIC 'THIS IS CREATIVE' (SCENE 1 LAYOUT + OVERPRINT)
+   ======================================================== */
+#scene-kinetic-finale {
+  z-index: 200;
+  background: transparent;
+}
+
+.finale-corner {
+  position: absolute;
+  font-family: var(--font-main);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--blue);
+  text-transform: uppercase;
+  z-index: 205;
+  user-select: none;
+}
+
+#finale-kinetic-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  will-change: transform;
+  padding: 20px 40px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+}
+
+.finale-prefix-wrap {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.finale-name-wrap {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  margin-top: 6px;
+}
+
+.finale-plate {
+  font-family: var(--font-main);
+  line-height: 0.92;
+  user-select: none;
+  text-transform: lowercase;
+}
+
+.prefix-plate {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.name-plate {
+  font-size: 180px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.finale-plate-red {
+  position: relative;
+  color: var(--red);
+}
+
+.finale-plate-blue {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  color: var(--blue);
+}
+
+.prefix-plate.finale-plate-blue {
+  position: relative;
+  transform: translate(-4px, -2px);
+}
+.prefix-plate.finale-plate-red {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(4px, 2px);
+}
+
+.name-plate.finale-plate-red {
+  transform: translate(10px, 3px);
+}
+.name-plate.finale-plate-blue {
+  transform: translate(-10px, -3px);
+}
+
+/* Layout Variations for Kinetic Finale */
+#finale-kinetic-box.layout-center,
+#finale-kinetic-box.layout-banner,
+#finale-kinetic-box.layout-monumental {
+  align-items: center;
+  text-align: center;
+  left: 50%;
+  right: auto;
+  width: 100%;
+}
+
+#finale-kinetic-box.layout-left {
+  align-items: flex-start;
+  text-align: left;
+  left: 140px;
+  right: auto;
+  width: auto;
+}
+
+#finale-kinetic-box.layout-right {
+  align-items: flex-end;
+  text-align: right;
+  left: auto;
+  right: 140px;
+  width: auto;
+}
+
+#finale-kinetic-box.layout-banner .name-plate {
+  font-size: 175px;
+  letter-spacing: 4px;
+}
+
+#finale-kinetic-box.layout-monumental .name-plate {
+  font-size: 200px;
+  letter-spacing: -1px;
+}
+
+/* ========================================================
+   SCENE 8: STATIC 'THANKS FOR UR ATTENTION'
+   ======================================================== */
+#scene-thanks {
+  background: var(--white);
+  z-index: 220;
+}
+
+.thanks-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.thanks-title {
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 96px;
+  color: var(--red);
+  letter-spacing: -1px;
+  text-transform: lowercase;
+}
+
+.thanks-sub {
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--blue);
+  letter-spacing: 4px;
+  text-transform: lowercase;
+}
+
+/* ========================================================
+   SCENE 9: FADE TO BLACK + EDITED BY CREATIVE + GLITCH OUTRO
+   ======================================================== */
+#scene-credits {
+  background: #000000;
+  z-index: 250;
+}
+
+#credits-box {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-family: var(--font-main);
+  letter-spacing: 0.5px;
+}
+
+.credits-prefix {
+  font-size: 40px;
+  font-weight: 400;
+  color: var(--white);
+}
+
+.credits-name {
+  font-size: 130px;
+  font-weight: 700;
+  color: var(--red);
+  text-transform: lowercase;
+}
+
+#glitch-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 260;
+}
+
+#glitch-canvas {
+  width: 1920px;
+  height: 1080px;
+  display: block;
+}
+
+/* ========================================================
+   RESPONSIVE ASPECT RATIO: 9:16 VERTICAL MODE (1080x1920)
+   Centered mobile framing, scaled 3D viewport & tight margins
+   YouTube Shorts / Instagram Reels / TikTok
+   ======================================================== */
+
+/* Full-bleed containers in 9:16 vertical mode */
+#stage.aspect-9-16 .scene-container,
+#stage.aspect-9-16 .scene-overlay,
+#stage.aspect-9-16 .editorial-block,
+#stage.aspect-9-16 #scene2-camera-rig,
+#stage.aspect-9-16 #globe-bg-beat,
+#stage.aspect-9-16 #globe-wrapper,
+#stage.aspect-9-16 #globe-canvas,
+#stage.aspect-9-16 #scene-3,
+#stage.aspect-9-16 #s3-carousel-ui,
+#stage.aspect-9-16 #scene-moodboard,
+#stage.aspect-9-16 .moodboard-grid-lines,
+#stage.aspect-9-16 .pinterest-masonry-viewport,
+#stage.aspect-9-16 .pinterest-vignette-overlay,
+#stage.aspect-9-16 #scene-overprint,
+#stage.aspect-9-16 #overprint-canvas,
+#stage.aspect-9-16 #scene-kinetic-finale,
+#stage.aspect-9-16 #glitch-overlay,
+#stage.aspect-9-16 #glitch-canvas {
+  width: 1080px;
+  height: 1920px;
+}
+
+/* 1. Mobile Safe Zones for Editorial Corner Badges */
+#stage.aspect-9-16 .editorial-tag,
+#stage.aspect-9-16 .finale-corner {
+  font-size: 15px;
+  letter-spacing: 2.5px;
+}
+
+#stage.aspect-9-16 .tag-tl {
+  top: 130px;
+  left: 60px;
+}
+
+#stage.aspect-9-16 .tag-tr {
+  top: 130px;
+  right: 60px;
+}
+
+#stage.aspect-9-16 .tag-bl {
+  bottom: 200px;
+  left: 60px;
+}
+
+#stage.aspect-9-16 .tag-br {
+  bottom: 200px;
+  right: 60px;
+}
+
+/* 2. Scene 1: Responsive Typography & Mobile Framing */
+#stage.aspect-9-16 .b1-sub-left {
+  top: calc(50% - 240px);
+  left: 70px;
+  font-size: 28px;
+}
+
+#stage.aspect-9-16 .b1-sub-right {
+  top: calc(50% - 240px);
+  right: 70px;
+  font-size: 28px;
+}
+
+#stage.aspect-9-16 .b1-hero {
+  font-size: 110px;
+  letter-spacing: -1.5px;
+  max-width: 960px;
+  white-space: normal;
+  line-height: 0.95;
+}
+
+#stage.aspect-9-16 .b2-eyebrow {
+  top: calc(50% - 150px);
+  font-size: 32px;
+}
+
+#stage.aspect-9-16 .b2-hero {
+  font-size: 135px;
+  letter-spacing: -2px;
+}
+
+#stage.aspect-9-16 .b3-diag-top {
+  top: calc(50% - 180px);
+  left: 80px;
+  font-size: 32px;
+}
+
+#stage.aspect-9-16 .b3-diag-bottom {
+  top: calc(50% + 150px);
+  right: 80px;
+  bottom: auto;
+  font-size: 32px;
+}
+
+#stage.aspect-9-16 .b3-hero {
+  font-size: 135px;
+  letter-spacing: -2px;
+}
+
+#stage.aspect-9-16 .kinetic-box,
+#stage.aspect-9-16 #kinetic-box {
+  font-size: 185px;
+  letter-spacing: -2px;
+}
+
+/* 3. Scene 2: Responsive Dot Zoom & Optical Camera Rig */
+#stage.aspect-9-16 .s2-eyebrow {
+  top: calc(50% - 140px);
+  font-size: 34px;
+}
+
+#stage.aspect-9-16 .s2-hero {
+  font-size: 140px;
+  letter-spacing: -1.5px;
+}
+
+#stage.aspect-9-16 #kinetic-this-box {
+  font-size: 190px;
+  letter-spacing: -2px;
+}
+
+#stage.aspect-9-16 #scene2-camera-rig {
+  transform-origin: calc(50% + 55px) calc(50% - 72px);
+}
+
+#stage.aspect-9-16 #scene2-word-this {
+  font-size: 260px;
+  letter-spacing: -2px;
+}
+
+#stage.aspect-9-16 #scene2-hd-circle {
+  width: 620px;
+  height: 620px;
+  left: 50%;
+  top: 50%;
+}
+
+/* 4. Scene 2/3: 3D Photo Globe Viewport & Centered Shadow */
+#stage.aspect-9-16 #globe-floor-shadow {
+  top: calc(50% + 360px);
+  width: 520px;
+  height: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 5. Scene 3: Centered Vertical Editorial Stack */
+#stage.aspect-9-16 #scene-3 {
+  flex-direction: column;
+}
+
+#stage.aspect-9-16 .s3-flank {
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  justify-content: center;
+  width: 100%;
+}
+
+#stage.aspect-9-16 .s3-left {
+  top: calc(50% - 440px);
+  bottom: auto;
+  right: auto;
+  font-size: 64px;
+}
+
+#stage.aspect-9-16 .s3-right {
+  top: calc(50% + 400px);
+  bottom: auto;
+  right: auto;
+  font-size: 64px;
+}
+
+#stage.aspect-9-16 .s3-cursor {
+  font-size: 54px;
+}
+
+/* 6. Scene 3C: 3D Carousel Ring Mobile Insets */
+#stage.aspect-9-16 .s3-corner-top {
+  top: 130px;
+}
+
+#stage.aspect-9-16 .s3-corner-bottom {
+  bottom: 200px;
+}
+
+#stage.aspect-9-16 .s3-corner-left {
+  left: 48px;
+}
+
+#stage.aspect-9-16 .s3-corner-right {
+  right: 48px;
+}
+
+#stage.aspect-9-16 .corner-photo-frame {
+  width: 250px;
+  height: 170px;
+}
+
+#stage.aspect-9-16 .corner-caption {
+  font-size: 13px;
+  letter-spacing: 1.5px;
+}
+
+#stage.aspect-9-16 .corner-keyword {
+  font-size: 32px;
+}
+
+/* 7. Scene 4: Mobile Moodboard Framing */
+#stage.aspect-9-16 #mb-header-container {
+  top: 130px;
+  left: 60px;
+  right: 60px;
+}
+
+#stage.aspect-9-16 .mb-banner-text {
+  font-size: 58px;
+}
+
+#stage.aspect-9-16 .mb-pill-sub {
+  font-size: 16px;
+  padding: 6px 18px;
+}
+
+#stage.aspect-9-16 #mb-center-badge {
+  top: 480px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 28px;
+}
+
+#stage.aspect-9-16 .mb-jp-text {
+  font-size: 42px;
+}
+
+#stage.aspect-9-16 .mb-jp-sub {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+#stage.aspect-9-16 #mb-graphic-card {
+  bottom: 270px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+  height: 330px;
+  padding: 24px;
+}
+
+#stage.aspect-9-16 .mb-graphic-title {
+  font-size: 32px;
+}
+
+#stage.aspect-9-16 .mb-graphic-sub {
+  font-size: 18px;
+}
+
+#stage.aspect-9-16 #mb-palette-swatches {
+  bottom: 160px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+}
+
+#stage.aspect-9-16 #mb-scattered-cards {
+  width: 1920px;
+  height: 1080px;
+  transform-origin: top center;
+  transform: scale(0.56) translateY(380px);
+}
+
+/* 8. Scene 5: Vertical Masonry Board */
+#stage.aspect-9-16 .pinterest-columns {
+  width: 980px;
+  gap: 12px;
+  padding-top: 60px;
+}
+
+#stage.aspect-9-16 .pt-card {
+  border-radius: 16px;
+}
+
+#stage.aspect-9-16 .pt-card-media {
+  border-radius: 16px;
+}
+
+/* 9. Scene 6: Overprint Double Typography */
+#stage.aspect-9-16 .op-sub-title {
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+#stage.aspect-9-16 .op-plate-red {
+  font-size: 110px;
+  transform: translate(6px, 2px);
+}
+
+#stage.aspect-9-16 .op-plate-blue {
+  font-size: 36px;
+  left: 20px;
+  width: calc(100% - 40px);
+  transform: translate(-6px, -2px);
+}
+
+#stage.aspect-9-16 .op-caption {
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+/* 10. Scene 7: Kinetic Finale Mobile Layouts */
+#stage.aspect-9-16 .prefix-plate {
+  font-size: 32px;
+  letter-spacing: 2px;
+}
+
+#stage.aspect-9-16 .name-plate {
+  font-size: 110px;
+  letter-spacing: 1px;
+}
+
+#stage.aspect-9-16 #finale-kinetic-box.layout-banner .name-plate {
+  font-size: 115px;
+}
+
+#stage.aspect-9-16 #finale-kinetic-box.layout-monumental .name-plate {
+  font-size: 125px;
+}
+
+#stage.aspect-9-16 #finale-kinetic-box.layout-left,
+#stage.aspect-9-16 #finale-kinetic-box.layout-right {
+  left: 50px;
+  right: 50px;
+  align-items: center;
+  text-align: center;
+  width: calc(100% - 100px);
+}
+
+/* 11. Scene 8: Thanks Card */
+#stage.aspect-9-16 .thanks-title {
+  font-size: 60px;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  padding: 0 40px;
+}
+
+#stage.aspect-9-16 .thanks-sub {
+  font-size: 16px;
+  letter-spacing: 2px;
+  padding: 0 40px;
+  line-height: 1.4;
+}
+
+/* 12. Scene 9: Credits & Glitch Outro */
+#stage.aspect-9-16 #credits-box {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+#stage.aspect-9-16 .credits-prefix {
+  font-size: 28px;
+}
+
+#stage.aspect-9-16 .credits-name {
+  font-size: 80px;
+  line-height: 1;
+}

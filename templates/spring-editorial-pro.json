@@ -1,0 +1,134 @@
+{
+  "id": "spring-editorial-pro",
+  "name": "Spring Editorial Pro (Silky Physics & Haute Fashion)",
+  "category": "Editorial / Haute Couture",
+  "badge": "SILKY SPRING",
+  "description": "Haute fashion editorial with ivory cream (#F6F3EB), deep burgundy (#7A1C29), and royal cobalt (#162272) driven by silky spring physics and high-fashion typographic poise.",
+  "theme": {
+    "primaryBlue": "#162272",
+    "accentRed": "#7A1C29",
+    "pureWhite": "#F6F3EB",
+    "deepBlack": "#100C14"
+  },
+  "visuals": {
+    "halftone": {
+      "enabled": true,
+      "dotSize": 2.8,
+      "angle": 45.0,
+      "contrast": 1.38,
+      "blendIntensity": 0.82,
+      "inkRed": "#7A1C29",
+      "inkBlue": "#162272",
+      "paperColor": "#F6F3EB",
+      "chromaticAberration": 0.0028,
+      "filmGrain": 0.038
+    }
+  },
+  "creator": {
+    "fullName": "CAMILLE DE LA TOUR",
+    "displayName": "camille",
+    "handle": "@camilledelatour",
+    "secondaryHandle": "@atelierdelatour",
+    "tagline": "EDITORIAL DIRECTION & CHOREOGRAPHY",
+    "subline": "SPRING HAUTE COLLECTION // 2026",
+    "location": "paris // geneva",
+    "copyrightYear": "2026",
+    "archiveTitle": "ATELIER SPRING // 2026"
+  },
+  "intro": {
+    "line1": "spring,",
+    "line2": "edition",
+    "names": [
+      "camille",
+      "delatour",
+      "@camilledelatour",
+      "@atelierdelatour"
+    ],
+    "roles": [
+      "art direction",
+      "spring physics"
+    ],
+    "questions": [
+      {
+        "q": "collection?",
+        "a": "printemps 2026"
+      },
+      {
+        "q": "physics?",
+        "a": "silky spring."
+      },
+      {
+        "q": "from",
+        "a": "paris?"
+      }
+    ]
+  },
+  "flankingSequence": [
+    "haute",
+    "spring",
+    "editorial",
+    "@camilledelatour",
+    "couture",
+    "camille?"
+  ],
+  "moodboard": {
+    "bannerTitle": "PRINTEMPS '26",
+    "bannerSubtitle": "silky kinetic spring choreography, burgundy accents & ivory weave // 2026",
+    "badgeKanji": "春季至高",
+    "badgeSubtitle": "ATELIER SPRING // 2026",
+    "graphicCardTitle": "SILK & COBALT",
+    "graphicCardSubtitle": "HAUTE DIRECTION 2026"
+  },
+  "overprintBeats": [
+    {
+      "sub": "spring haute collection // 2026",
+      "word": "camille",
+      "caption": "vol. 2026 · fashion choreography // paris"
+    },
+    {
+      "sub": "silky spring physics // 2026",
+      "word": "delatour",
+      "caption": "royal cobalt & burgundy · spring atelier"
+    },
+    {
+      "sub": "@camilledelatour // editorial",
+      "word": "couture",
+      "caption": "damped oscillation study · chapter 06"
+    },
+    {
+      "sub": "grand finale // silhouette climax",
+      "word": "elegance",
+      "caption": "atelier spring archive · climax imminent"
+    }
+  ],
+  "finaleWords": [
+    "camille",
+    "delatour.",
+    "spring",
+    "@camilledelatour",
+    "couture",
+    "cobalt",
+    "burgundy",
+    "camille.",
+    "silky",
+    "@atelierdelatour",
+    "camille",
+    "delatour.",
+    "spring",
+    "editorial",
+    "poise",
+    "camille"
+  ],
+  "outro": {
+    "thanksText": "merci pour votre attention.",
+    "thanksSub": "camille · delatour · @camilledelatour · spring couture · 2026",
+    "creditsPrefix": "curated by",
+    "creditsSequence": [
+      "Camille",
+      "Delatour",
+      "@camilledelatour",
+      "spring couture",
+      "Camille"
+    ]
+  }
+}

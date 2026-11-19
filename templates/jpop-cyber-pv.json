@@ -1,0 +1,134 @@
+{
+  "id": "jpop-cyber-pv",
+  "name": "J-Pop Cyber PV (Tokyo Neon Lyric Motion)",
+  "category": "J-Pop / Cyber PV",
+  "badge": "TOKYO NEON",
+  "description": "High-energy Tokyo neon green, hyper magenta, and deep obsidian with CRT scanline noise, 2.5px @ 60° halftone, and high-velocity J-Pop lyric video kinetic typography.",
+  "theme": {
+    "primaryBlue": "#00FF66",
+    "accentRed": "#FF0055",
+    "pureWhite": "#F5FFF8",
+    "deepBlack": "#0A0A0E"
+  },
+  "visuals": {
+    "halftone": {
+      "enabled": true,
+      "dotSize": 2.5,
+      "angle": 60.0,
+      "contrast": 1.6,
+      "blendIntensity": 0.92,
+      "inkRed": "#FF0055",
+      "inkBlue": "#00FF66",
+      "paperColor": "#0A0A0E",
+      "chromaticAberration": 0.0055,
+      "filmGrain": 0.065
+    }
+  },
+  "creator": {
+    "fullName": "REN KIRISHIMA",
+    "displayName": "ren",
+    "handle": "@renkirishima",
+    "secondaryHandle": "@tokyoneonpv",
+    "tagline": "J-POP PV & KINETIC LYRICIST",
+    "subline": "SHIBUYA AUDIOVISUAL LAB // 2026",
+    "location": "shibuya // akihabara",
+    "copyrightYear": "2026",
+    "archiveTitle": "TOKYO PV ARCHIVE // 2026"
+  },
+  "intro": {
+    "line1": "tokyo,",
+    "line2": "overdrive",
+    "names": [
+      "ren",
+      "kirishima",
+      "@renkirishima",
+      "@tokyoneonpv"
+    ],
+    "roles": [
+      "pv director",
+      "kinetic lyricist"
+    ],
+    "questions": [
+      {
+        "q": "tempo?",
+        "a": "175 bpm"
+      },
+      {
+        "q": "neon?",
+        "a": "overcharged."
+      },
+      {
+        "q": "from",
+        "a": "shibuya?"
+      }
+    ]
+  },
+  "flankingSequence": [
+    "tokyo",
+    "kinetic",
+    "lyric",
+    "@renkirishima",
+    "hyper",
+    "ren?"
+  ],
+  "moodboard": {
+    "bannerTitle": "TOKYO PV LAB",
+    "bannerSubtitle": "high-velocity lyric typography, scanline sync & sub-bass overdrive // 2026",
+    "badgeKanji": "超電導電脳",
+    "badgeSubtitle": "TOKYO PV ARCHIVE // 2026",
+    "graphicCardTitle": "NEON BEAT",
+    "graphicCardSubtitle": "BPM 175 // OVERDRIVE"
+  },
+  "overprintBeats": [
+    {
+      "sub": "shibuya soundsystem // 2026",
+      "word": "ren",
+      "caption": "vol. 2026 · lyric engineering // tokyo"
+    },
+    {
+      "sub": "kinetic wave sync // 2026",
+      "word": "kirishima",
+      "caption": "sub-pixel overdrive · pv archive"
+    },
+    {
+      "sub": "@renkirishima // neon grid",
+      "word": "velocity",
+      "caption": "hyper magenta pulse · chapter 06"
+    },
+    {
+      "sub": "climax breakdown // maximum impact",
+      "word": "overdrive",
+      "caption": "tokyo pv archive · climax imminent"
+    }
+  ],
+  "finaleWords": [
+    "ren",
+    "kirishima.",
+    "tokyo",
+    "@renkirishima",
+    "neon",
+    "overdrive",
+    "kinetic",
+    "ren.",
+    "hyper",
+    "@tokyoneonpv",
+    "ren",
+    "kirishima.",
+    "tokyo",
+    "lyric",
+    "overdrive",
+    "ren"
+  ],
+  "outro": {
+    "thanksText": "arigato for watching.",
+    "thanksSub": "ren · kirishima · @renkirishima · tokyo pv · 2026",
+    "creditsPrefix": "directed by",
+    "creditsSequence": [
+      "Ren",
+      "Kirishima",
+      "@renkirishima",
+      "tokyo pv",
+      "Ren"
+    ]
+  }
+}

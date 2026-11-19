@@ -1,0 +1,132 @@
+{
+  "id": "acid-cyber",
+  "name": "Acid Cyber (Y2K High-Energy Glitch)",
+  "category": "Cyberpunk / Y2K Rave",
+  "badge": "HIGH ENERGY",
+  "description": "Neon electric cyan, hot laser magenta, obsidian violet shadows, and fast micro-grid pixelation with cyberpunk aesthetics.",
+  "theme": {
+    "primaryBlue": "#00F0FF",
+    "accentRed": "#FF0055",
+    "pureWhite": "#FFFFFF",
+    "deepBlack": "#06060E"
+  },
+  "visuals": {
+    "halftone": {
+      "enabled": true,
+      "dotSize": 3.0,
+      "angle": 30.0,
+      "contrast": 1.45,
+      "blendIntensity": 0.9,
+      "inkRed": "#FF0055",
+      "inkBlue": "#00F0FF",
+      "paperColor": "#06060E"
+    }
+  },
+  "creator": {
+    "fullName": "NOVA VEX",
+    "displayName": "nova",
+    "handle": "@novavex",
+    "secondaryHandle": "@cybermatrix",
+    "tagline": "CREATIVE TECHNOLOGIST",
+    "subline": "DIGITAL DISTORTION // 2026",
+    "location": "berlin // meta",
+    "copyrightYear": "2026",
+    "archiveTitle": "CYBER ARCHIVE // 2026"
+  },
+  "intro": {
+    "line1": "system,",
+    "line2": "boot",
+    "names": [
+      "nova",
+      "vex",
+      "@novavex",
+      "@cybermatrix"
+    ],
+    "roles": [
+      "shader artist",
+      "glitch audio"
+    ],
+    "questions": [
+      {
+        "q": "node?",
+        "a": "berlin // meta"
+      },
+      {
+        "q": "hacker?",
+        "a": "always."
+      },
+      {
+        "q": "from",
+        "a": "matrix?"
+      }
+    ]
+  },
+  "flankingSequence": [
+    "this",
+    "hacker",
+    "shader",
+    "@novavex",
+    "glitch",
+    "nova?"
+  ],
+  "moodboard": {
+    "bannerTitle": "CYBER FEED",
+    "bannerSubtitle": "glitch artifacts, sub-harmonics & algorithmic motion // 2026",
+    "badgeKanji": "電脳都市",
+    "badgeSubtitle": "CYBER ARCHIVE // 2026",
+    "graphicCardTitle": "SIGNAL LOST",
+    "graphicCardSubtitle": "RECONNECTING MATRIX"
+  },
+  "overprintBeats": [
+    {
+      "sub": "digital distortion // 2026",
+      "word": "nova",
+      "caption": "vol. 2026 · creative technology // berlin"
+    },
+    {
+      "sub": "shader matrix // 2026",
+      "word": "vex",
+      "caption": "algorithmic glitch · cyber archive"
+    },
+    {
+      "sub": "@novavex // signals",
+      "word": "matrix",
+      "caption": "sub-harmonic frequencies · chapter 06"
+    },
+    {
+      "sub": "system override // climax imminent",
+      "word": "signal",
+      "caption": "cyber archive · overload"
+    }
+  ],
+  "finaleWords": [
+    "nova",
+    "vex.",
+    "cyber",
+    "@novavex",
+    "technologist",
+    "matrix",
+    "glitch",
+    "nova.",
+    "signal",
+    "@cybermatrix",
+    "nova",
+    "vex.",
+    "cyber",
+    "shader",
+    "glitch",
+    "nova"
+  ],
+  "outro": {
+    "thanksText": "thanks for ur attention.",
+    "thanksSub": "nova · vex · @novavex · cyber · 2026",
+    "creditsPrefix": "edited by",
+    "creditsSequence": [
+      "Nova",
+      "Vex",
+      "@novavex",
+      "cyber",
+      "Nova"
+    ]
+  }
+}

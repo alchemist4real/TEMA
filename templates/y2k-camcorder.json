@@ -1,0 +1,132 @@
+{
+  "id": "y2k-camcorder",
+  "name": "Y2K Camcorder (Lo-Fi VHS Street Diary)",
+  "category": "Retro / VHS Camcorder",
+  "badge": "NOSTALGIA",
+  "description": "Matrix phosphor green, electric ultraviolet, VCR on-screen display badges, and analog CRT scanline atmosphere.",
+  "theme": {
+    "primaryBlue": "#00FF66",
+    "accentRed": "#8A2BE2",
+    "pureWhite": "#FFFFFF",
+    "deepBlack": "#101014"
+  },
+  "visuals": {
+    "halftone": {
+      "enabled": true,
+      "dotSize": 3.2,
+      "angle": 15.0,
+      "contrast": 1.4,
+      "blendIntensity": 0.85,
+      "inkRed": "#8A2BE2",
+      "inkBlue": "#00FF66",
+      "paperColor": "#101014"
+    }
+  },
+  "creator": {
+    "fullName": "SORA TAKAHASHI",
+    "displayName": "sora",
+    "handle": "@soratakahashi",
+    "secondaryHandle": "@lofidairy",
+    "tagline": "ANALOG LAB & MOTION GRAPHICS",
+    "subline": "VHS TAPES ARCHIVE // 2026",
+    "location": "shibuya // harajuku",
+    "copyrightYear": "2026",
+    "archiveTitle": "CAMCORDER ARCHIVE // 2026"
+  },
+  "intro": {
+    "line1": "rec ●",
+    "line2": "sp",
+    "names": [
+      "sora",
+      "takahashi",
+      "@soratakahashi",
+      "@lofidairy"
+    ],
+    "roles": [
+      "vhs archivist",
+      "analog cam"
+    ],
+    "questions": [
+      {
+        "q": "tape?",
+        "a": "shibuya // tokyo"
+      },
+      {
+        "q": "camcorder?",
+        "a": "hi8 format."
+      },
+      {
+        "q": "from",
+        "a": "analog?"
+      }
+    ]
+  },
+  "flankingSequence": [
+    "this",
+    "camcorder",
+    "lo-fi",
+    "@soratakahashi",
+    "cassette",
+    "sora?"
+  ],
+  "moodboard": {
+    "bannerTitle": "TAPE ARCHIVE",
+    "bannerSubtitle": "magnetic tape noise, hi8 analog artifacts & street memories // 2026",
+    "badgeKanji": "録画中",
+    "badgeSubtitle": "CAMCORDER ARCHIVE // 2026",
+    "graphicCardTitle": "PLAY ▶ 00:58:30",
+    "graphicCardSubtitle": "SP TAPE SPEED"
+  },
+  "overprintBeats": [
+    {
+      "sub": "camcorder diary // 2026",
+      "word": "sora",
+      "caption": "vol. 2026 · analog laboratory // shibuya"
+    },
+    {
+      "sub": "magnetic tape // 2026",
+      "word": "takahashi",
+      "caption": "lo-fi grain · street archive"
+    },
+    {
+      "sub": "@soratakahashi // rec",
+      "word": "analog",
+      "caption": "tape head rewind · chapter 06"
+    },
+    {
+      "sub": "tape end // approaching climax",
+      "word": "rewind",
+      "caption": "camcorder archive · climax imminent"
+    }
+  ],
+  "finaleWords": [
+    "sora",
+    "takahashi.",
+    "lo-fi",
+    "@soratakahashi",
+    "camcorder",
+    "analog",
+    "rewind",
+    "sora.",
+    "rec",
+    "@lofidairy",
+    "sora",
+    "takahashi.",
+    "lo-fi",
+    "tape",
+    "analog",
+    "sora"
+  ],
+  "outro": {
+    "thanksText": "thanks for ur attention.",
+    "thanksSub": "sora · takahashi · @soratakahashi · shibuya · 2026",
+    "creditsPrefix": "edited by",
+    "creditsSequence": [
+      "Sora",
+      "Takahashi",
+      "@soratakahashi",
+      "analog",
+      "Sora"
+    ]
+  }
+}

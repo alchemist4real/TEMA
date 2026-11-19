@@ -1,0 +1,92 @@
+name: Programmatic Video Render Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      template:
+        description: 'Official Curated Template ID'
+        required: true
+        default: 'editorial-cobalt'
+        type: choice
+        options:
+          - 'editorial-cobalt'
+          - 'monochrome-tokyo'
+          - 'acid-cyber'
+          - 'earth-bauhaus'
+          - 'luxury-vogue'
+          - 'swiss-international'
+          - 'y2k-camcorder'
+          - 'brutalist-hazard'
+      creator_name:
+        description: 'Creator Full Name (leave blank to use template default)'
+        required: false
+        default: ''
+        type: string
+      creator_handle:
+        description: 'Creator Social Handle (leave blank to use template default)'
+        required: false
+        default: ''
+        type: string
+      enable_halftone:
+        description: 'Enable Halftone Screenprint Dots Shader on 3D Elements'
+        required: false
+        default: true
+        type: boolean
+  push:
+    branches:
+      - main
+    paths:
+      - 'config.js'
+      - 'image/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: Headless GPU/CPU Render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install System Dependencies (FFmpeg & Chrome Libraries)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libgbm1 libasound2 libpangocairo-1.0-0 libxss1 libgtk-3-0
+
+      - name: Install NPM Dependencies
+        run: npm ci
+
+      - name: Apply Visual Template (if triggered manually)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          node variant.js --template="${{ inputs.template }}" --name="${{ inputs.creator_name }}" --handle="${{ inputs.creator_handle }}" --halftone="${{ inputs.enable_halftone }}"
+
+      - name: Synthesize 135 BPM Master Audio
+        run: npm run build:audio
+
+      - name: Render 1080p 60FPS Master Video
+        run: npm run render
+
+      - name: Upload Master Video Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-video-${{ github.event.inputs.template || 'default' }}
+          path: final_editorial_master.mp4
+          if-no-files-found: error
+          retention-days: 14

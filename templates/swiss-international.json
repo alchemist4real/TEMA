@@ -1,0 +1,132 @@
+{
+  "id": "swiss-international",
+  "name": "Swiss International (Rational Grid Typography)",
+  "category": "Typographic / Grid Systems",
+  "badge": "TECHNICAL",
+  "description": "International Klein blue, signal safety orange, pure neutral grey, and strict mathematical grid structures inspired by Josef Müller-Brockmann.",
+  "theme": {
+    "primaryBlue": "#002FA7",
+    "accentRed": "#FF4500",
+    "pureWhite": "#FFFFFF",
+    "deepBlack": "#121212"
+  },
+  "visuals": {
+    "halftone": {
+      "enabled": true,
+      "dotSize": 3.5,
+      "angle": 45.0,
+      "contrast": 1.4,
+      "blendIntensity": 0.88,
+      "inkRed": "#FF4500",
+      "inkBlue": "#002FA7",
+      "paperColor": "#FFFFFF"
+    }
+  },
+  "creator": {
+    "fullName": "MAX HOFFMANN",
+    "displayName": "max",
+    "handle": "@maxhoffmann",
+    "secondaryHandle": "@swissgrid",
+    "tagline": "TYPOGRAPHIC RESEARCH & SYSTEMS",
+    "subline": "RATIONAL GRID ARCHIVE // 2026",
+    "location": "zurich // geneva",
+    "copyrightYear": "2026",
+    "archiveTitle": "SWISS ARCHIVE // 2026"
+  },
+  "intro": {
+    "line1": "grüezi,",
+    "line2": "im",
+    "names": [
+      "max",
+      "hoffmann",
+      "@maxhoffmann",
+      "@swissgrid"
+    ],
+    "roles": [
+      "grid systems",
+      "rational type"
+    ],
+    "questions": [
+      {
+        "q": "system?",
+        "a": "zurich // geneva"
+      },
+      {
+        "q": "rational?",
+        "a": "always."
+      },
+      {
+        "q": "from",
+        "a": "order?"
+      }
+    ]
+  },
+  "flankingSequence": [
+    "this",
+    "typographer",
+    "systems",
+    "@maxhoffmann",
+    "rational",
+    "max?"
+  ],
+  "moodboard": {
+    "bannerTitle": "GRID SYSTEMS",
+    "bannerSubtitle": "mathematical typography, modular axes & objective order // 2026",
+    "badgeKanji": "厳格な格子",
+    "badgeSubtitle": "SWISS ARCHIVE // 2026",
+    "graphicCardTitle": "RATIONAL GRID",
+    "graphicCardSubtitle": "SYSTEMS OVER CHAOS"
+  },
+  "overprintBeats": [
+    {
+      "sub": "swiss typography // 2026",
+      "word": "max",
+      "caption": "vol. 2026 · typographic research // zurich"
+    },
+    {
+      "sub": "grid systems // 2026",
+      "word": "hoffmann",
+      "caption": "modular hierarchy · graphic archive"
+    },
+    {
+      "sub": "@maxhoffmann // studies",
+      "word": "rational",
+      "caption": "asymmetric balance · chapter 06"
+    },
+    {
+      "sub": "final chapter // approaching climax",
+      "word": "system",
+      "caption": "swiss archive · climax imminent"
+    }
+  ],
+  "finaleWords": [
+    "max",
+    "hoffmann.",
+    "swiss",
+    "@maxhoffmann",
+    "typographer",
+    "rational",
+    "system",
+    "max.",
+    "grid",
+    "@swissgrid",
+    "max",
+    "hoffmann.",
+    "swiss",
+    "modular",
+    "rational",
+    "max"
+  ],
+  "outro": {
+    "thanksText": "thanks for ur attention.",
+    "thanksSub": "max · hoffmann · @maxhoffmann · zurich · 2026",
+    "creditsPrefix": "edited by",
+    "creditsSequence": [
+      "Max",
+      "Hoffmann",
+      "@maxhoffmann",
+      "swiss",
+      "Max"
+    ]
+  }
+}

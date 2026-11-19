@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinetic Editorial Video Engine | 3D Typography & Motion Graphics</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+
+  <!-- ================= PANGGUNG VIDEO (16:9 / 9:16) ================= -->
+  <div id="stage" class="aspect-16-9">
+    
+    <!-- ========== SCENE 1 (EDITORIAL TYPOGRAPHY) ========== -->
+    <div id="scene-1" class="scene-container">
+      <!-- Micro-typography Editorial Badges -->
+      <div class="editorial-tag tag-tl" id="s1-tag-tl">©2026 STUDIO ARCHIVE</div>
+      <div class="editorial-tag tag-tr" id="s1-tag-tr">EDITORIAL ARCHIVE // 2026</div>
+      <div class="editorial-tag tag-bl" id="s1-tag-bl">ALEX RIVERA</div>
+      <div class="editorial-tag tag-br" id="s1-tag-br">CREATIVE DIRECTION</div>
+
+      <!-- 1. BLOCK 1: "hello," (kiri atas) + "im" (kanan atas) + [NAMA SIKLUS] (DEAD CENTER) -->
+      <div id="block-1" class="editorial-block">
+        <div class="editorial-subline b1-sub-left"><span id="b1-l1"></span><span class="cursor" id="c1-1">|</span></div>
+        <div class="editorial-subline b1-sub-right"><span id="b1-l2"></span><span class="cursor" id="c1-2">|</span></div>
+        <div class="editorial-hero b1-hero"><span id="b1-l3" class="highlight"></span><span class="cursor" id="c1-3">|</span></div>
+      </div>
+
+      <!-- 2. BLOCK 2: "and im" (Eyebrow Center) + "retired." (DEAD CENTER) -->
+      <div id="block-2" class="editorial-block">
+        <div class="editorial-subline b2-eyebrow"><span id="b2-l1"></span><span class="cursor" id="c2-1">|</span></div>
+        <div class="editorial-hero b2-hero"><span id="b2-l2" class="highlight"></span><span class="cursor" id="c2-2">|</span></div>
+      </div>
+
+      <!-- 3. BLOCK 3: "retired" (kiri) + "from" (kanan) + "what?" (DEAD CENTER) -->
+      <div id="block-3" class="editorial-block">
+        <div class="editorial-subline b3-diag-top"><span id="b3-l1"></span><span class="cursor" id="c3-1">|</span></div>
+        <div class="editorial-subline b3-diag-bottom"><span id="b3-l2"></span><span class="cursor" id="c3-2">|</span></div>
+        <div class="editorial-hero b3-hero"><span id="b3-l3" class="highlight"></span><span class="cursor" id="c3-3">|</span></div>
+      </div>
+
+      <!-- 4. BLOCK 4: KINETIC RAKSASA "WHAT?" (FAST STROBE CUTS) -->
+      <div id="kinetic-box" class="kinetic-box">
+        <span id="kinetic-text">WHAT?</span>
+      </div>
+    </div>
+
+    <!-- ========== SCENE 2 ========== -->
+    <div id="scene-2" class="scene-container">
+      <!-- PART A: "is this" (Editorial Centered) -->
+      <div id="block-is-this" class="editorial-block">
+        <div class="editorial-subline s2-eyebrow"><span id="s2-l1"></span><span class="cursor" id="c2-is">|</span></div>
+        <div class="editorial-hero s2-hero"><span id="s2-l2" class="highlight"></span><span class="cursor" id="c2-this">|</span></div>
+      </div>
+
+      <!-- PART B: KINETIC "THIS" (3-COLOR STROBE CUTS) -->
+      <div id="kinetic-this-box" class="kinetic-box">
+        <span id="kinetic-this-text">this?</span>
+      </div>
+
+      <!-- PART C & D: CAMERA RIG ZOOM LANGSUNG KE TITIK 'i' -->
+      <div id="scene2-camera-rig">
+        <div id="scene2-word-this">this</div>
+        <div id="scene2-hd-circle"></div>
+      </div>
+    </div>
+
+    <!-- ========== EARLY GLOBE BEAT BACKGROUND (16.30s - 22.00s) ========== -->
+    <div id="globe-bg-beat">
+      <img id="globe-bg-beat-img" src="./image/demo_01.jpg" alt="Beat Background">
+      <div id="globe-bg-beat-overlay"></div>
+    </div>
+
+    <!-- ========== 3D PHOTO GLOBE (SHARED SCENE 2 & 3) ========== -->
+    <div id="globe-wrapper">
+      <div id="globe-floor-shadow"></div>
+      <canvas id="globe-canvas" width="1920" height="1080"></canvas>
+    </div>
+
+    <!-- ========== SCENE 3 ========== -->
+    <div id="scene-3" class="scene-container">
+      <!-- Samping Kiri: "is" (Maroon) -->
+      <div id="s3-left-container" class="s3-flank s3-left">
+        <span id="s3-text-is"></span><span class="cursor s3-cursor" id="c3-is">|</span>
+      </div>
+
+      <!-- Samping Kanan: "this" -> Cycling Names / Keywords (Maroon) -->
+      <div id="s3-right-container" class="s3-flank s3-right">
+        <span id="s3-text-word"></span><span class="cursor s3-cursor" id="c3-word">|</span>
+      </div>
+    </div>
+
+    <!-- ========== SCENE 3C: 3D CAROUSEL RING & 4 CORNER DISPLAYS ========== -->
+    <div id="s3-carousel-ui">
+      <!-- Pojok Kiri Atas: Slow Photo Display -->
+      <div id="s3-corner-tl" class="s3-corner s3-corner-top s3-corner-left">
+        <div class="corner-photo-frame">
+          <img id="s3-photo-tl" src="./image/demo_02.jpg" alt="Featured Photo">
+        </div>
+        <div class="corner-caption" id="s3-caption-tl">CURATED · 01</div>
+      </div>
+
+      <!-- Pojok Kanan Atas: Slow Photo Display -->
+      <div id="s3-corner-tr" class="s3-corner s3-corner-top s3-corner-right">
+        <div class="corner-photo-frame">
+          <img id="s3-photo-tr" src="./image/demo_03.jpg" alt="Featured Photo">
+        </div>
+        <div class="corner-caption" id="s3-caption-tr">ARCHIVE · 02</div>
+      </div>
+
+      <!-- Pojok Kiri Bawah: Rapid Keyword Video -->
+      <div id="s3-corner-bl" class="s3-corner s3-corner-bottom s3-corner-left">
+        <span class="corner-keyword" id="s3-keyword-bl">CREATIVE</span>
+      </div>
+
+      <!-- Pojok Kanan Bawah: Rapid Keyword Video -->
+      <div id="s3-corner-br" class="s3-corner s3-corner-bottom s3-corner-right">
+        <span class="corner-keyword" id="s3-keyword-br">DIRECTION</span>
+      </div>
+    </div>
+
+    <!-- ========== SCENE 4: JAPANESE GRAPHIC COLLAGE MOODBOARD ========== -->
+    <div id="scene-moodboard" class="scene-overlay">
+      <div class="moodboard-grid-lines"></div>
+      
+      <!-- Top Left Big Banner: MOODBOARD -->
+      <div id="mb-header-container">
+        <div class="mb-banner-box">
+          <span class="mb-banner-text">MOODBOARD</span>
+        </div>
+        <div class="mb-pill-sub">
+          <span id="mb-pill-text">notes on youth, identity & visual direction // archive 2026</span>
+        </div>
+      </div>
+
+      <!-- Center Japanese Badge: 嵐の海 / STUDIO ARCHIVE -->
+      <div id="mb-center-badge">
+        <div class="mb-jp-text" id="mb-jp-title">嵐の海</div>
+        <div class="mb-jp-sub" id="mb-jp-sub">STUDIO ARCHIVE // 2026</div>
+      </div>
+
+      <!-- Bottom Left Graphic Card: SOMETHING SPECIAL IS GOING ON -->
+      <div id="mb-graphic-card">
+        <div class="mb-graphic-title" id="mb-card-title">SOMETHING SPECIAL</div>
+        <div class="mb-graphic-sub" id="mb-card-sub">IS GOING ON</div>
+        <div class="mb-graphic-fish">✦ ✦ ✦</div>
+      </div>
+
+      <!-- Bottom Palette Swatches: Strict 3-Color Hierarchy (#0A2BF5, #FF2E17, #FFFFFF) -->
+      <div id="mb-palette-swatches">
+        <div class="mb-swatch swatch-red">
+          <span class="swatch-label">#FF2E17</span>
+        </div>
+        <div class="mb-swatch swatch-blue">
+          <span class="swatch-label">#0A2BF5</span>
+        </div>
+        <div class="mb-swatch swatch-white">
+          <span class="swatch-label">#FFFFFF</span>
+        </div>
+        <div class="mb-swatch swatch-dark">
+          <span class="swatch-label">ARCHIVE</span>
+        </div>
+      </div>
+
+      <!-- Floating Glass Bubble Lenses (Image 5 style) -->
+      <div class="mb-bubble-lens b-lens-1"></div>
+      <div class="mb-bubble-lens b-lens-2"></div>
+      <div class="mb-bubble-lens b-lens-3"></div>
+
+      <!-- Floating Collage Photo Cards from image/ -->
+      <div id="mb-scattered-cards"></div>
+    </div>
+
+    <!-- ========== SCENE 5: PINTEREST MASONRY BOARD (Clean Pure Feed) ========== -->
+    <div id="scene-pinterest" class="scene-overlay">
+      <div class="pinterest-masonry-viewport">
+        <div id="pinterest-masonry-track" class="pinterest-columns">
+          <div class="pt-col" id="pt-col-1"></div>
+          <div class="pt-col" id="pt-col-2"></div>
+          <div class="pt-col" id="pt-col-3"></div>
+          <div class="pt-col" id="pt-col-4"></div>
+          <div class="pt-col" id="pt-col-5"></div>
+          <div class="pt-col" id="pt-col-6"></div>
+        </div>
+      </div>
+      <div class="pinterest-vignette-overlay" id="pt-dim-overlay"></div>
+    </div>
+
+    <!-- ========== SCENE 6: VIRGIL ABLOH GLITCH BACKGROUND + OVERPRINT TEXT ========== -->
+    <div id="scene-overprint" class="scene-overlay">
+      <!-- Background: Monochrome Portrait Photo -->
+      <img id="op-bg-photo" src="./image/demo_04.jpg" alt="Editorial Portrait">
+      
+      <!-- Background: Micro-Pixel Block Glitch Canvas (10x smaller detailed blocks) -->
+      <canvas id="overprint-canvas" width="1920" height="1080"></canvas>
+
+      <!-- Foreground: Risograph / Serigraph Overprint Double Typography -->
+      <div id="overprint-hero-box">
+        <div class="op-sub-title" id="op-sub-title">editorial anthology</div>
+        <div class="op-word-wrap">
+          <div class="op-plate op-plate-red" id="op-plate-red">editorial.</div>
+          <div class="op-plate op-plate-blue" id="op-plate-blue">editorial.</div>
+        </div>
+        <div class="op-caption" id="op-caption">vol. 2026 · creative archive · kinetic</div>
+      </div>
+    </div>
+
+    <!-- ========== SCENE 7: GIANT KINETIC 'THIS IS CREATIVE' (SCENE 1 LAYOUT + OVERPRINT) ========== -->
+    <div id="scene-kinetic-finale" class="scene-overlay">
+      <!-- Corner badges matching Scene 1 typography layout -->
+      <div class="finale-corner tag-tl" id="f-tag-tl">©2026 STUDIO ARCHIVE</div>
+      <div class="finale-corner tag-tr" id="f-tag-tr">EDITORIAL ARCHIVE // 2026</div>
+      <div class="finale-corner tag-bl" id="f-tag-bl">ALEX RIVERA</div>
+      <div class="finale-corner tag-br" id="f-tag-br">CREATIVE DIRECTION</div>
+
+      <div id="finale-kinetic-box">
+        <!-- Eyebrow Subline: Small Blue Text -->
+        <div class="finale-prefix-wrap">
+          <div class="finale-plate finale-plate-blue prefix-plate" id="finale-prefix-blue">this is</div>
+          <div class="finale-plate finale-plate-red prefix-plate" id="finale-prefix-red">this is</div>
+        </div>
+        <!-- Hero Center: Oversize Red Text with Blue Double Overprint Halo -->
+        <div class="finale-name-wrap">
+          <div class="finale-plate finale-plate-red name-plate" id="finale-name-red">creative</div>
+          <div class="finale-plate finale-plate-blue name-plate" id="finale-name-blue">creative</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SCENE 8: STATIC 'THANKS FOR UR ATTENTION' ========== -->
+    <div id="scene-thanks" class="scene-overlay">
+      <div class="thanks-container">
+        <div class="thanks-title">thanks for ur attention.</div>
+        <div class="thanks-sub" id="thanks-sub">alex · studio archive · 2026</div>
+      </div>
+    </div>
+
+    <!-- ========== SCENE 9: FADE TO BLACK + EDITED BY + GLITCH OUTRO ========== -->
+    <div id="scene-credits" class="scene-overlay">
+      <div id="credits-box">
+        <span class="credits-prefix">edited by</span>
+        <span id="credits-name" class="credits-name">Alex Rivera</span>
+      </div>
+    </div>
+
+    <!-- ========== MASTER EFFECTS OVERLAY (AI AURA, SCRIBBLE DOODLES, VHS, CRT) ========== -->
+    <div id="effects-overlay" style="position: absolute; inset: 0; pointer-events: none; z-index: 850;">
+      <canvas id="effects-canvas" width="1920" height="1080" style="position: absolute; inset: 0; width: 100%; height: 100%;"></canvas>
+    </div>
+
+    <!-- ========== MASTER GLITCH OVERLAY (LOOP SEAMLESS: SCENE 9 -> SCENE 1) ========== -->
+    <div id="glitch-overlay">
+      <canvas id="glitch-canvas" width="1920" height="1080"></canvas>
+    </div>
+
+  </div>
+
+  <!-- ================= TIMELINE SCRUBBER UI ================= -->
+  <div id="timeline-controls">
+    <div class="control-row">
+      <button id="btn-play">▶ Play</button>
+      <input type="range" id="time-slider" min="0" max="58.5" step="0.01" value="0">
+      <span id="time-display">0.00s / 58.50s</span>
+    </div>
+    <div class="scene-nav-row">
+      <button class="scene-jump-btn" id="jump-s1">S1 Start (0.0s)</button>
+      <button class="scene-jump-btn" id="jump-s1-what">S1 What? (8.75s)</button>
+      <button class="scene-jump-btn" id="jump-s2-type">S2 Is this (10.9s)</button>
+      <button class="scene-jump-btn" id="jump-s2-kinetic">S2 Kinetic (12.7s)</button>
+      <button class="scene-jump-btn" id="jump-s2-zoom">S2 Zoom Dot (14.9s)</button>
+      <button class="scene-jump-btn" id="jump-s2-morph">S2 Globe Morph (16.5s)</button>
+      <button class="scene-jump-btn" id="jump-s3-type">S3 Type is this (22.0s)</button>
+      <button class="scene-jump-btn" id="jump-s3-names">S3 Names Cycle (23.2s)</button>
+      <button class="scene-jump-btn" id="jump-s3-explode">S3 Globe Explode (26.5s)</button>
+      <button class="scene-jump-btn" id="jump-s3-assemble">S3 Ring (31.5s)</button>
+      <button class="scene-jump-btn" id="jump-s3-fast-ring">S3 Fast Ring (35.0s)</button>
+      <button class="scene-jump-btn" id="jump-s4-moodboard">S4 Moodboard (37.0s)</button>
+      <button class="scene-jump-btn" id="jump-s5-pinterest">S5 Pinterest (40.5s)</button>
+      <button class="scene-jump-btn" id="jump-s6-curtains">S6 Curtains (46.0s)</button>
+      <button class="scene-jump-btn" id="jump-s7-this-is">S7 THIS IS (49.0s)</button>
+      <button class="scene-jump-btn" id="jump-s8-thanks">S8 Thanks (53.0s)</button>
+      <button class="scene-jump-btn" id="jump-s9-credits">S9 Outro Glitch (55.5s)</button>
+    </div>
+    <div class="timeline-info">
+      <span>Finale: Accelerating Ring -> Editorial Moodboard -> Pinterest Masonry -> Physics Curtains -> Kinetic THIS IS -> Static Thanks -> Glitch Loop</span>
+      <span>Total 58.50s (1080p 60FPS)</span>
+    </div>
+  </div>
+
+  <!-- ================= AUDIO ELEMENT FOR PREVIEW SYNC ================= -->
+  <audio id="master-audio" src="master_audio_mix.wav" preload="auto"></audio>
+
+  <!-- Load script as ES Module for Three.js import -->
+  <script type="module" src="scenes.js"></script>
+</body>
+</html>

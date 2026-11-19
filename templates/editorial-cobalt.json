@@ -1,0 +1,133 @@
+{
+  "id": "editorial-cobalt",
+  "name": "Editorial Cobalt (Classic Swiss)",
+  "category": "Editorial / Swiss Style",
+  "badge": "DEFAULT",
+  "description": "Electric cobalt blue, vermilion red, high-key white, and tactile risograph overprint with Swiss graphic balance.",
+  "theme": {
+    "primaryBlue": "#0A2BF5",
+    "accentRed": "#FF2E17",
+    "pureWhite": "#FFFFFF",
+    "deepBlack": "#000000"
+  },
+  "visuals": {
+    "halftone": {
+      "enabled": true,
+      "dotSize": 3.8,
+      "angle": 45.0,
+      "contrast": 1.35,
+      "blendIntensity": 0.85,
+      "inkRed": "#FF2E17",
+      "inkBlue": "#0A2BF5",
+      "paperColor": "#FFFFFF"
+    }
+  },
+  "creator": {
+    "fullName": "ALEX RIVERA",
+    "displayName": "alex",
+    "handle": "@alexrivera",
+    "secondaryHandle": "@visualstudio",
+    "tagline": "CREATIVE DIRECTION",
+    "subline": "EDITORIAL ANTHOLOGY // 2026",
+    "location": "tokyo // berlin",
+    "copyrightYear": "2026",
+    "archiveTitle": "STUDIO ARCHIVE // 2026"
+  },
+  "intro": {
+    "line1": "hello,",
+    "line2": "im",
+    "names": [
+      "alex",
+      "rivera",
+      "@alexrivera",
+      "@visualstudio"
+    ],
+    "roles": [
+      "creative direction",
+      "visual archive"
+    ],
+    "questions": [
+      {
+        "q": "where are you?",
+        "a": "tokyo // berlin"
+      },
+      {
+        "q": "designer?",
+        "a": "really?"
+      },
+      {
+        "q": "from",
+        "a": "what?"
+      }
+    ]
+  },
+  "flankingSequence": [
+    "this",
+    "creative",
+    "director",
+    "@alexrivera",
+    "visionary",
+    "alex?"
+  ],
+  "moodboard": {
+    "bannerTitle": "MOODBOARD",
+    "bannerSubtitle": "notes on youth, identity & visual direction // archive 2026",
+    "badgeKanji": "嵐の海",
+    "badgeSubtitle": "STUDIO ARCHIVE // 2026",
+    "graphicCardTitle": "SOMETHING SPECIAL",
+    "graphicCardSubtitle": "IS GOING ON"
+  },
+  "overprintBeats": [
+    {
+      "sub": "editorial anthology // 2026",
+      "word": "alex",
+      "caption": "vol. 2026 · creative direction // studio archive"
+    },
+    {
+      "sub": "visual direction // 2026",
+      "word": "rivera",
+      "caption": "sleight of hand · creative archive"
+    },
+    {
+      "sub": "@alexrivera // notes",
+      "word": "designer",
+      "caption": "creative direction · chapter 06"
+    },
+    {
+      "sub": "final chapter // approaching climax",
+      "word": "vision",
+      "caption": "studio archive · climax imminent"
+    }
+  ],
+  "finaleWords": [
+    "alex",
+    "rivera.",
+    "creative",
+    "@alexrivera",
+    "@visualstudio",
+    "director",
+    "vision",
+    "alex.",
+    "creator",
+    "@alexrivera",
+    "alex",
+    "rivera.",
+    "creative",
+    "@visualstudio",
+    "director",
+    "vision",
+    "alex"
+  ],
+  "outro": {
+    "thanksText": "thanks for ur attention.",
+    "thanksSub": "alex · rivera · @alexrivera · creative · 2026",
+    "creditsPrefix": "edited by",
+    "creditsSequence": [
+      "Alex",
+      "Rivera",
+      "@alexrivera",
+      "creative",
+      "Alex"
+    ]
+  }
+}

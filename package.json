@@ -1,0 +1,51 @@
+{
+  "name": "tema-edit-maker-agent",
+  "version": "1.0.0",
+  "description": "TEMA: The Edit Maker Agent - Autonomous Editorial Motion Graphics & Kinetic Video Synthesis Engine",
+  "main": "scenes.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "launch": "node variant.js --template=launch-alchemist4real && node render.js",
+    "launch:vertical": "node variant.js --template=launch-alchemist4real --aspect=9:16 && node render.js",
+    "render": "node render.js",
+    "ingest": "node ingest.js",
+    "surprise": "node ingest.js --surprise",
+    "template:list": "node variant.js --list",
+    "template:editorial": "node variant.js --template=editorial-cobalt",
+    "template:monochrome": "node variant.js --template=monochrome-tokyo",
+    "template:cyber": "node variant.js --template=acid-cyber",
+    "template:earth": "node variant.js --template=earth-bauhaus",
+    "template:luxury": "node variant.js --template=luxury-vogue",
+    "template:swiss": "node variant.js --template=swiss-international",
+    "template:y2k": "node variant.js --template=y2k-camcorder",
+    "template:brutalist": "node variant.js --template=brutalist-hazard",
+    "template:jpop": "node variant.js --template=jpop-cyber-pv",
+    "template:spring": "node variant.js --template=spring-editorial-pro",
+    "template:hype": "node variant.js --template=vertical-reels-hype",
+    "template:vertical": "node variant.js --aspect=9:16",
+    "words:shuffle": "node variant.js --shuffle-words",
+    "render:vertical": "node variant.js --aspect=9:16 && node render.js",
+    "build:audio": "python build_master_audio.py",
+    "test:snapshots": "node test_snapshots.js",
+    "previews": "node generate_previews.js && node generate_all_effect_gifs.js",
+    "gifs": "node generate_all_effect_gifs.js"
+  },
+  "keywords": [
+    "motion-graphics",
+    "threejs",
+    "gsap",
+    "kinetic-typography",
+    "puppeteer",
+    "ffmpeg",
+    "editorial-design",
+    "video-synthesis"
+  ],
+  "author": "Creative Engineering Studio",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer": "^24.4.0",
+    "three": "^0.187.0"
+  }
+}

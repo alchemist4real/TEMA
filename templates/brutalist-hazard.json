@@ -1,0 +1,132 @@
+{
+  "id": "brutalist-hazard",
+  "name": "Brutalist Hazard (Industrial Strobe Signal)",
+  "category": "Brutalist / Industrial",
+  "badge": "BOLD",
+  "description": "Industrial hazard yellow, safety signal red, raw tar black, and heavy warning label typography inspired by underground sound systems.",
+  "theme": {
+    "primaryBlue": "#FFE600",
+    "accentRed": "#E60000",
+    "pureWhite": "#FFFFFF",
+    "deepBlack": "#0A0A0A"
+  },
+  "visuals": {
+    "halftone": {
+      "enabled": true,
+      "dotSize": 4.8,
+      "angle": 75.0,
+      "contrast": 1.7,
+      "blendIntensity": 0.92,
+      "inkRed": "#E60000",
+      "inkBlue": "#FFE600",
+      "paperColor": "#0A0A0A"
+    }
+  },
+  "creator": {
+    "fullName": "VIKTOR KANE",
+    "displayName": "viktor",
+    "handle": "@viktorkane",
+    "secondaryHandle": "@hazardstudio",
+    "tagline": "INDUSTRIAL & SOUND DESIGN",
+    "subline": "RAW SIGNALS // 2026",
+    "location": "london // manchester",
+    "copyrightYear": "2026",
+    "archiveTitle": "HAZARD ARCHIVE // 2026"
+  },
+  "intro": {
+    "line1": "caution,",
+    "line2": "strobe",
+    "names": [
+      "viktor",
+      "kane",
+      "@viktorkane",
+      "@hazardstudio"
+    ],
+    "roles": [
+      "industrial noise",
+      "signal design"
+    ],
+    "questions": [
+      {
+        "q": "signal?",
+        "a": "london // uk"
+      },
+      {
+        "q": "hazard?",
+        "a": "high voltage."
+      },
+      {
+        "q": "from",
+        "a": "noise?"
+      }
+    ]
+  },
+  "flankingSequence": [
+    "this",
+    "industrial",
+    "strobe",
+    "@viktorkane",
+    "warning",
+    "viktor?"
+  ],
+  "moodboard": {
+    "bannerTitle": "HAZARD FEED",
+    "bannerSubtitle": "high voltage warning, raw industrial brutalism & strobe typography // 2026",
+    "badgeKanji": "高電圧警告",
+    "badgeSubtitle": "HAZARD ARCHIVE // 2026",
+    "graphicCardTitle": "HIGH VOLTAGE",
+    "graphicCardSubtitle": "CAUTION : 1080P STROBE"
+  },
+  "overprintBeats": [
+    {
+      "sub": "industrial signals // 2026",
+      "word": "viktor",
+      "caption": "vol. 2026 · sound architecture // london"
+    },
+    {
+      "sub": "raw brutalism // 2026",
+      "word": "kane",
+      "caption": "high-contrast caution · hazard archive"
+    },
+    {
+      "sub": "@viktorkane // danger",
+      "word": "hazard",
+      "caption": "voltage spikes · chapter 06"
+    },
+    {
+      "sub": "overload sequence // climax imminent",
+      "word": "strobe",
+      "caption": "hazard archive · critical mass"
+    }
+  ],
+  "finaleWords": [
+    "viktor",
+    "kane.",
+    "hazard",
+    "@viktorkane",
+    "industrial",
+    "warning",
+    "strobe",
+    "viktor.",
+    "voltage",
+    "@hazardstudio",
+    "viktor",
+    "kane.",
+    "hazard",
+    "brutalist",
+    "warning",
+    "viktor"
+  ],
+  "outro": {
+    "thanksText": "thanks for ur attention.",
+    "thanksSub": "viktor · kane · @viktorkane · london · 2026",
+    "creditsPrefix": "edited by",
+    "creditsSequence": [
+      "Viktor",
+      "Kane",
+      "@viktorkane",
+      "hazard",
+      "Viktor"
+    ]
+  }
+}
